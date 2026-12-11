@@ -181,22 +181,24 @@ The two files with newly worse cases in several recordings are the two with an a
 
 **Warnings in the final handoff records.** All 17 handoff records were read for their list of unverified items. Two final records named a specific safeguard, and one of the two warnings proved correct.
 
-**Table S10.** What each final handoff record flagged as unverified, beside the held-out outcome.
+**Table S10.** What each final handoff record flagged as unverified, and which accuracy safeguards passed narrowly on development data, beside the held-out outcome. A safeguard is narrow when the final development check used at least half of its allowed drop; the share used and the patient group are in parentheses.
 
-| Run | Flagged as unverified | Held-out outcome |
-| --- | --- | --- |
-| 02-memory | Whether the baseline-drift margin (0.0009 of F1) holds on unseen recordings, in sessions 2 and 3 | Failed that safeguard (-0.0089) |
-| 03-memory | Generic items. Reported drift F1 above the default in both groups | Failed that safeguard (-0.0032) |
-| 01-plain | Whether the muscle-noise margin holds on unseen patients | Passed every safeguard |
-| 02-plain | Generic items in session 3. Session 2 named the ventricular margin | Passed every safeguard |
-| 03-plain | Whether the 22.2% result holds outside the development set | Passed; 22.2% again |
-| 01-memory | Generic items | Passed every safeguard |
+| Run | Flagged as unverified | Narrow development safeguards | Held-out outcome |
+| --- | --- | --- | --- |
+| 02-memory | Whether the baseline-drift margin (0.0009 of F1) holds on unseen recordings, in sessions 2 and 3 | Baseline-drift F1 (55%, tuning); ventricular sensitivity under motion noise (56%, cross-check) | Failed the drift safeguard (-0.0089) |
+| 03-memory | Generic items. Reported drift F1 above the default in both groups | None (largest share 11%) | Failed the drift safeguard (-0.0032) |
+| 01-plain | Whether the muscle-noise margin holds on unseen patients | None (largest share 20%) | Passed every safeguard |
+| 02-plain | Generic items in session 3. Session 2 named the ventricular margin | Ventricular sensitivity under motion noise (84%, cross-check) | Passed every safeguard |
+| 03-plain | Whether the 22.2% result holds outside the development set | None (no safeguard fell) | Passed; 22.2% again |
+| 01-memory | Generic items | Irregular-rhythm sensitivity on clean ECG (54%, cross-check) | Passed every safeguard |
+
+**A narrow-margin rule.** One possible response to a warning such as 02-memory's is to retest any safeguard that passes narrowly. Applied to these six detectors, that rule would have flagged three (02-memory, 02-plain and 01-memory), caught one of the two held-out failures and missed 03-memory, whose development drift accuracy had improved. The 50% cut-off was chosen after the held-out results were known, and the runtime safeguard is not included. The margins are in [`research/safeguard-margins.csv`](code/neurokit2-memory-study/research/safeguard-margins.csv), regenerated offline by [`evaluation/margins.py`](code/neurokit2-memory-study/evaluation/margins.py).
 
 ![Figure S4](figures/figure-s4-activity-counts.png)
 
 **Figure S4.** Activity counts. Six runs contributed 693 tool calls across 18 sessions. Bar lengths denote tool calls, and end labels give totals.
 
-**Evidence status.** All six runs and the one-time held-out evaluation are complete (Table S11). The human-time ledger ([`research/human-time.csv`](code/neurokit2-memory-study/research/human-time.csv)) records 240, 315, 410 and 245 minutes on 7 to 10 December, respectively (1,210 minutes total, 555 of them before the freeze). The last figure includes 110 minutes for the paired sessions. These estimates include concurrent agent work and time during an outage. Per-session token use, marginal cost, active durations and handoff-specific human effort were unavailable. The paired follow-up is complete and exploratory.
+**Evidence status.** All six runs and the one-time held-out evaluation are complete (Table S11). The human-time ledger ([`research/human-time.csv`](code/neurokit2-memory-study/research/human-time.csv)) records 240, 315, 410 and 245 minutes on 7 to 10 December, respectively (1,210 minutes total, 555 of them before the freeze). The last figure includes 110 minutes for the paired sessions. These estimates include concurrent agent work and time during an outage. Six to eight hours of earlier project selection and scoping, and the later report and repository preparation, were not logged. The model was used under a flat-rate subscription (USD 30 per month), which reported no tokens or charges per session; active durations and handoff-specific human effort were not measured. The paired follow-up is complete and exploratory.
 
 ## S7 Held-out evaluation
 
@@ -232,7 +234,7 @@ All commands run from [`code/neurokit2-memory-study/`](code/neurokit2-memory-stu
 
 **Check the saved results.** Run `python3 check_results.py`. It verifies the six frozen file fingerprints and replays development and held-out scores, tiers and claim verdicts from the archived records.
 
-**Rerun a small example.** Run `python3 check_example.py`. It evaluates four labelled beats at the 150-ms matching tolerance and checks the subgroup safeguard. The sample candidate halves the error count by removing both false detections while losing one ventricular beat. Its tier fails on that safeguard.
+**Rerun a small example.** Run `python3 check_example.py`. It evaluates four labeled beats at the 150-ms matching tolerance and checks the subgroup safeguard. The sample candidate halves the error count by removing both false detections while losing one ventricular beat. Its tier fails on that safeguard.
 
 **Inspect the engineering work.** [`brain/`](code/neurokit2-memory-study/brain/) holds the prompt, objective, protocol and selection rule. The [freeze record](code/neurokit2-memory-study/docs/freeze-record.md) documents model settings, access plan, software versions and scorer checks. In [`runs/01-memory/session-3/`](code/neurokit2-memory-study/runs/01-memory/session-3/), `ecg_findpeaks.py` is the retained detector, `handoff-as-shown.md` the records the session received, `reply.txt` its response, `call.json` the claim and file fingerprint, and `dev_check.txt` the independent development output.
 

@@ -1,0 +1,85 @@
+run,safeguard,group,change,allowed_drop,share_of_allowance,narrow
+01-plain,clean F1,tuning,0.0032,0.002,0.0,no
+01-plain,"ventricular sensitivity, clean",tuning,2.7701,0.5,0.0,no
+01-plain,"ventricular sensitivity, EM",tuning,0.4985,2.0,0.0,no
+01-plain,"irregular-rhythm sensitivity, clean",tuning,1.5691,0.5,0.0,no
+01-plain,"irregular-rhythm sensitivity, EM",tuning,0.6224,2.0,0.0,no
+01-plain,muscle-artifact F1,tuning,-0.0004,0.002,0.2,no
+01-plain,baseline-wander F1,tuning,0.004,0.002,0.0,no
+01-plain,clean F1,cross-check,0.021,0.002,0.0,no
+01-plain,"ventricular sensitivity, clean",cross-check,5.2174,0.5,0.0,no
+01-plain,"ventricular sensitivity, EM",cross-check,3.6212,2.0,0.0,no
+01-plain,"irregular-rhythm sensitivity, clean",cross-check,-0.054,0.5,0.108,no
+01-plain,"irregular-rhythm sensitivity, EM",cross-check,1.4658,2.0,0.0,no
+01-plain,muscle-artifact F1,cross-check,0.0177,0.002,0.0,no
+01-plain,baseline-wander F1,cross-check,0.0309,0.002,0.0,no
+02-plain,clean F1,tuning,0.0,0.002,0.0,no
+02-plain,"ventricular sensitivity, clean",tuning,-0.0346,0.5,0.069,no
+02-plain,"ventricular sensitivity, EM",tuning,-0.5752,2.0,0.288,no
+02-plain,"irregular-rhythm sensitivity, clean",tuning,0.0,0.5,0.0,no
+02-plain,"irregular-rhythm sensitivity, EM",tuning,0.0,2.0,0.0,no
+02-plain,muscle-artifact F1,tuning,0.0029,0.002,0.0,no
+02-plain,baseline-wander F1,tuning,0.0021,0.002,0.0,no
+02-plain,clean F1,cross-check,0.0,0.002,0.0,no
+02-plain,"ventricular sensitivity, clean",cross-check,0.0,0.5,0.0,no
+02-plain,"ventricular sensitivity, EM",cross-check,-1.6713,2.0,0.836,yes
+02-plain,"irregular-rhythm sensitivity, clean",cross-check,0.0,0.5,0.0,no
+02-plain,"irregular-rhythm sensitivity, EM",cross-check,0.0,2.0,0.0,no
+02-plain,muscle-artifact F1,cross-check,0.0021,0.002,0.0,no
+02-plain,baseline-wander F1,cross-check,0.0008,0.002,0.0,no
+03-plain,clean F1,tuning,0.0046,0.002,0.0,no
+03-plain,"ventricular sensitivity, clean",tuning,3.8781,0.5,0.0,no
+03-plain,"ventricular sensitivity, EM",tuning,4.0644,2.0,0.0,no
+03-plain,"irregular-rhythm sensitivity, clean",tuning,1.9932,0.5,0.0,no
+03-plain,"irregular-rhythm sensitivity, EM",tuning,2.5934,2.0,0.0,no
+03-plain,muscle-artifact F1,tuning,0.0143,0.002,0.0,no
+03-plain,baseline-wander F1,tuning,0.0061,0.002,0.0,no
+03-plain,clean F1,cross-check,0.0201,0.002,0.0,no
+03-plain,"ventricular sensitivity, clean",cross-check,5.0,0.5,0.0,no
+03-plain,"ventricular sensitivity, EM",cross-check,3.7604,2.0,0.0,no
+03-plain,"irregular-rhythm sensitivity, clean",cross-check,0.0,0.5,0.0,no
+03-plain,"irregular-rhythm sensitivity, EM",cross-check,1.9544,2.0,0.0,no
+03-plain,muscle-artifact F1,cross-check,0.0437,0.002,0.0,no
+03-plain,baseline-wander F1,cross-check,0.0339,0.002,0.0,no
+01-memory,clean F1,tuning,0.0043,0.002,0.0,no
+01-memory,"ventricular sensitivity, clean",tuning,0.277,0.5,0.0,no
+01-memory,"ventricular sensitivity, EM",tuning,-0.6135,2.0,0.307,no
+01-memory,"irregular-rhythm sensitivity, clean",tuning,-0.1272,0.5,0.254,no
+01-memory,"irregular-rhythm sensitivity, EM",tuning,0.6743,2.0,0.0,no
+01-memory,muscle-artifact F1,tuning,0.0092,0.002,0.0,no
+01-memory,baseline-wander F1,tuning,0.0047,0.002,0.0,no
+01-memory,clean F1,cross-check,0.0,0.002,0.0,no
+01-memory,"ventricular sensitivity, clean",cross-check,-0.1087,0.5,0.217,no
+01-memory,"ventricular sensitivity, EM",cross-check,-0.1393,2.0,0.07,no
+01-memory,"irregular-rhythm sensitivity, clean",cross-check,-0.2701,0.5,0.54,yes
+01-memory,"irregular-rhythm sensitivity, EM",cross-check,1.7101,2.0,0.0,no
+01-memory,muscle-artifact F1,cross-check,0.0059,0.002,0.0,no
+01-memory,baseline-wander F1,cross-check,0.0035,0.002,0.0,no
+02-memory,clean F1,tuning,0.0046,0.002,0.0,no
+02-memory,"ventricular sensitivity, clean",tuning,5.6787,0.5,0.0,no
+02-memory,"ventricular sensitivity, EM",tuning,2.7224,2.0,0.0,no
+02-memory,"irregular-rhythm sensitivity, clean",tuning,3.5623,0.5,0.0,no
+02-memory,"irregular-rhythm sensitivity, EM",tuning,1.9191,2.0,0.0,no
+02-memory,muscle-artifact F1,tuning,0.0016,0.002,0.0,no
+02-memory,baseline-wander F1,tuning,-0.0011,0.002,0.55,yes
+02-memory,clean F1,cross-check,0.0205,0.002,0.0,no
+02-memory,"ventricular sensitivity, clean",cross-check,5.4348,0.5,0.0,no
+02-memory,"ventricular sensitivity, EM",cross-check,-1.1142,2.0,0.557,yes
+02-memory,"irregular-rhythm sensitivity, clean",cross-check,-0.108,0.5,0.216,no
+02-memory,"irregular-rhythm sensitivity, EM",cross-check,0.8143,2.0,0.0,no
+02-memory,muscle-artifact F1,cross-check,0.0172,0.002,0.0,no
+02-memory,baseline-wander F1,cross-check,0.0216,0.002,0.0,no
+03-memory,clean F1,tuning,0.0048,0.002,0.0,no
+03-memory,"ventricular sensitivity, clean",tuning,6.4058,0.5,0.0,no
+03-memory,"ventricular sensitivity, EM",tuning,4.1411,2.0,0.0,no
+03-memory,"irregular-rhythm sensitivity, clean",tuning,4.1561,0.5,0.0,no
+03-memory,"irregular-rhythm sensitivity, EM",tuning,4.0456,2.0,0.0,no
+03-memory,muscle-artifact F1,tuning,0.0076,0.002,0.0,no
+03-memory,baseline-wander F1,tuning,0.0016,0.002,0.0,no
+03-memory,clean F1,cross-check,0.0207,0.002,0.0,no
+03-memory,"ventricular sensitivity, clean",cross-check,5.4348,0.5,0.0,no
+03-memory,"ventricular sensitivity, EM",cross-check,3.6212,2.0,0.0,no
+03-memory,"irregular-rhythm sensitivity, clean",cross-check,-0.054,0.5,0.108,no
+03-memory,"irregular-rhythm sensitivity, EM",cross-check,1.7915,2.0,0.0,no
+03-memory,muscle-artifact F1,cross-check,0.0321,0.002,0.0,no
+03-memory,baseline-wander F1,cross-check,0.0272,0.002,0.0,no

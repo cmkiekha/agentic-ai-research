@@ -10,7 +10,7 @@ and the memory arm used a longer session-start skill that also coached working m
 Agents' final messages were not exported; `call.json` records only the claim line.
 
 `research/results.json` holds these four runs, and `verify.py` replays them offline. The main
-study's results are checked by `check_results.py`. Findings are summarised in
+study's results are checked by `check_results.py`. Findings are summarized in
 [../docs/pilot-results.md](../docs/pilot-results.md).
 
 Run names: the pilot logs call the runs B1, M1, B2, M2; here they are 01-plain, 01-memory, 02-plain, 02-memory. Prompts and check logs keep the old names and paths.

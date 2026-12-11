@@ -28,16 +28,16 @@ python3 verify.py            # the pilot's four runs, replayed from per-recordin
 | `baseline.py` | The one function under study as it stood before any session |
 | `brain/` | What the agent was given and the frozen rules: `objective.md`, `common-prompt.txt`, `empty-handoff.md`, `protocol.md`, `selection.md`; `objective-open.md` is the variant used only by the paired follow-up |
 | `setup/` | `mac_setup.sh` (environment, pinned NeuroKit2, verified data, bundles, planted-candidate check), `stage_session.py` (builds a session packet), `check_start.py` (confirms the opt-in copy matches the default) |
-| `evaluation/` | Session administration, development grader, held-out evaluator and its one-time runner, retention and ablation analyses, scorer self-tests, bundle builder, planted bad candidates ([details](evaluation/README.md)) |
+| `evaluation/` | Session administration, development grader, held-out evaluator and its one-time runner, retention, ablation and safeguard-margin analyses, scorer self-tests, bundle builder, planted bad candidates ([details](evaluation/README.md)) |
 | `vendor/` | Upstream commit, license and the registration patch |
 | `data/` | Download and partition instructions; small summary tables for `check_summary.py`; no recordings |
 | `runs/` | Run records: the six counted runs with every session's prompt, handoff record as shown, reply, grader output, retained detector, checked versions and agent log; `00-preliminary/` (six sessions before the freeze); `04-paired/` (six exploratory follow-up sessions) |
-| `research/` | Ledgers and results: sessions, deviations, human time, held-out results, frozen fingerprints, retention, paired results, rule ablation, limits, preliminary sessions, pilot results |
+| `research/` | Ledgers and results: sessions, deviations, human time, held-out results, frozen fingerprints, retention, paired results, rule ablation, safeguard margins, limits, preliminary sessions, pilot results |
 | `docs/` | [Scope record](docs/scope-record.md), [freeze record](docs/freeze-record.md), [investigator procedure](docs/operator-guide.md), [pilot results](docs/pilot-results.md), [redactions](docs/redactions.md) |
 | `pilot/` | The 13 Nov 2026 pilot's run records, kept as evidence for the thresholds and for `verify.py` |
 
 The selected final detector under the rule in `brain/selection.md` is `runs/01-memory/session-3/ecg_findpeaks.py`; the `candidate.py` copy that the rule mentions was not made.
 
-## Contribution and licence notes
+## Contribution and license notes
 
 This folder adds an opt-in method to NeuroKit2 at a pinned commit; the default detector is unchanged. Upstream source is not copied here: the commit, license and the one registration patch are in `vendor/` ([NOTICE](NOTICE.md)). The study materials and evaluation code were prepared with AI assistance; the detectors in `runs/` are saved agent output. The objective, safeguards, tiers and every protocol decision are the investigator's. The error counts are beat-matching counts on MIT-BIH recordings with added NSTDB noise, not a measured change in any clinical outcome.
