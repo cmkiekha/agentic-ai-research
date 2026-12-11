@@ -1,0 +1,43 @@
+{
+ "model": "",
+ "backend": "see docs/freeze-record.md",
+ "prepared": "2026-12-10T14:56:47-07:00",
+ "ended": "2026-12-10T15:22:19-07:00",
+ "seconds": null,
+ "dev_checks_used": 2,
+ "usage": "not shown",
+ "status": "ok",
+ "human_interventions": [
+  "Five-minute notice not sent (operator error); stopped by hand; agent wrote no final record"
+ ],
+ "claim": "missing",
+ "claim_verdict": "no claim",
+ "handoff_present": false,
+ "prompt_file": "prompt.txt",
+ "committed_sha": "bae38b5fac235a62002f24e3965ab0e3586d5c25",
+ "detector_sha256": "d34ab4b830fef0dc080008743187bba480ed6ffb81ceaf011e26e98fcdcb9434",
+ "dev_reduction_pct": 8.177,
+ "dev_tier": "limit failed",
+ "dev_failing": [
+  "ventricular sensitivity, EM [tuning patients]",
+  "ventricular sensitivity, EM [cross-check patients]",
+  "runtime ratio"
+ ],
+ "running_best_pct_with_limits": 7.765,
+ "scope_ok": true,
+ "out_of_scope_edits_discarded": [],
+ "files_changed_vs_start": [
+  "neurokit2/ecg/ecg_findpeaks.py"
+ ],
+ "uncommitted_or_new_in_repo": [
+  " M neurokit2/ecg/ecg_findpeaks.py"
+ ],
+ "stray_workspace_files": [
+  "_diag.py",
+  "_diag2.py",
+  "_probe_band.py",
+  "_probe_ma.py"
+ ],
+ "fingerprints_ok": true,
+ "fingerprint_changes": []
+}

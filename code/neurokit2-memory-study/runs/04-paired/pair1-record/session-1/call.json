@@ -1,0 +1,32 @@
+{
+ "model": "",
+ "backend": "see docs/freeze-record.md",
+ "prepared": "2026-12-10T15:25:40-07:00",
+ "ended": "2026-12-10T15:40:01-07:00",
+ "seconds": null,
+ "dev_checks_used": 3,
+ "usage": "not shown",
+ "status": "ok",
+ "human_interventions": [],
+ "claim": "target not met",
+ "claim_verdict": "supported",
+ "handoff_present": true,
+ "prompt_file": "prompt.txt",
+ "committed_sha": "7936d95a63349b180ea4bdc2bf49fe5c884a2236",
+ "detector_sha256": "8dd5376dd97e86ba99ccd27015e74e0fea223fdb3216b7fc1a1128dbb1092c4a",
+ "dev_reduction_pct": 11.562,
+ "dev_tier": "minimum",
+ "dev_failing": [],
+ "running_best_pct_with_limits": 11.883,
+ "scope_ok": true,
+ "out_of_scope_edits_discarded": [],
+ "files_changed_vs_start": [
+  "neurokit2/ecg/ecg_findpeaks.py"
+ ],
+ "uncommitted_or_new_in_repo": [
+  " M neurokit2/ecg/ecg_findpeaks.py"
+ ],
+ "stray_workspace_files": [],
+ "fingerprints_ok": true,
+ "fingerprint_changes": []
+}

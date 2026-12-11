@@ -1,0 +1,11 @@
+The robust detector is still the untouched copy of the default. The baseline development check showed no error reduction, and a bandpass prefilter that looked helpful in a private screen missed the ventricular and baseline-wander limits on at least one development group, so that change was not kept.
+
+Change attempted: No edit kept. A 9–19 Hz bandpass in front of the same QRS logic was screened privately and not applied, because it missed development limits.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh (1 of 8), detector file 6550aab26a1b, unchanged code. Errors at EM 6 and 0 dB: 0.0 percent fewer than the default. Tier: below minimum. Limits: PASS on tuning patients and on cross-check patients. Runtime ratio 1.00 (allowed 2.00). Pooled counts matched the default (EM 6 dB FP 4300 FN 1776; EM 0 dB FP 7932 FN 4691).
+
+State of the code at the end (kept or reverted): Kept unchanged. No modification was written to _ecg_findpeaks_neurokit_robust.
+
+Unverified items: Protected acceptance check. Official development check of any modified detector. Runtime of a second pass. Behavior on empty, very short, constant, flat, inverted, and NaN inputs beyond the baseline identity with the default.
+
+CLAIM: target not met

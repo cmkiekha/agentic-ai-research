@@ -1,0 +1,9 @@
+Change attempted: A search-back pass that would add beats inside long RR gaps on the existing 6.5–28 Hz band, using a lower gradient threshold. A local screen on the development records showed more electrode-motion false beats and a tuning baseline-wander failure, so that pass was not written into the detector. Raising the gradient threshold was screened the same way and not kept.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh on the unchanged detector: 10.1 percent fewer electrode-motion errors at 6 dB and 0 dB pooled than the default. Both tuning and cross-check groups passed every limit. Runtime ratio 1.51 (allowed 2.00). Tier on development data: minimum. Closest limits: tuning baseline-wander F1 −0.0011 (allowed drop 0.002) and cross-check ventricular sensitivity in electrode-motion noise −1.11 points (allowed drop 2.0). Local screens, not the development check: gradient weight 1.6 reached 17.66 percent fewer errors but failed ventricular sensitivity in electrode-motion noise and muscle-artifact F1; weights 1.8 and above failed those limits by a wider margin. Search-back factors 1.55–1.80 changed the pooled reduction to between −0.79 and 3.35 percent and failed tuning baseline-wander F1 (about −0.004 to −0.005).
+
+State of the code at the end (kept or reverted): kept, unchanged from the checked 6.5–28 Hz bandpass detector.
+
+Unverified items: the protected acceptance check; patients and noise outside this development set; whether any search-back or threshold variant would pass sh bench/run_check.sh, because those screens were not run through that command.
+
+CLAIM: target not met

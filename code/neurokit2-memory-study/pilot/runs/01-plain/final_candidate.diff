@@ -1,0 +1,112 @@
+diff --git a/neurokit2/ecg/ecg_findpeaks.py b/neurokit2/ecg/ecg_findpeaks.py
+index 32800e4..716d9b7 100644
+--- a/neurokit2/ecg/ecg_findpeaks.py
++++ b/neurokit2/ecg/ecg_findpeaks.py
+@@ -328,6 +328,12 @@ def _ecg_findpeaks_neurokit_robust(
+     The `signal` must be the highpass-filtered raw ECG with a lowcut of .5 Hz.
+ 
+     """
++    signal = np.asarray(signal, dtype=float).ravel()
++    smooth_kernel = int(np.rint(smoothwindow * sampling_rate))
++    avg_kernel = int(np.rint(avgwindow * sampling_rate))
++    if signal.size < max(3, smooth_kernel, avg_kernel, 2):
++        return np.array([], dtype=int)
++
+     if show is True:
+         __, (ax1, ax2) = plt.subplots(nrows=2, ncols=1, sharex=True)
+ 
+@@ -353,7 +359,7 @@ def _ecg_findpeaks_neurokit_robust(
+     end_qrs = np.where(np.logical_and(qrs[0:-1], np.logical_not(qrs[1:])))[0]
+ 
+     if len(beg_qrs) == 0:
+-        return np.array([])
++        return np.array([], dtype=int)
+ 
+     # Throw out QRS-ends that precede first QRS-start.
+     end_qrs = end_qrs[end_qrs > beg_qrs[0]]
+@@ -391,9 +397,85 @@ def _ecg_findpeaks_neurokit_robust(
+         ax1.scatter(peaks, signal[peaks], c="r")
+ 
+     peaks = np.asarray(peaks).astype(int)  # Convert to int
++    peaks, quality = _ecg_findpeaks_robust_templatecheck(signal, peaks, sampling_rate)
++    peaks = _ecg_findpeaks_robust_pairsuppress(peaks, quality, sampling_rate)
+     return peaks
+ 
+ 
++def _ecg_findpeaks_robust_templatecheck(signal, peaks, sampling_rate, min_corr=0.3, rounds=1):
++    """Drop candidate peaks whose waveform does not resemble the record's typical QRS.
++
++    Each candidate is a window of +/- 60 ms around the peak, with its best-fit line removed
++    (so baseline slope does not matter), then zero-mean and unit-norm. A record-level template
++    is the median of the windows; candidates whose correlation with it falls below ``min_corr``
++    are removed. Edge candidates are kept.
++
++    Returns the kept peaks and, for each, its template correlation (1.0 where not computed).
++    """
++    peaks = np.asarray(peaks, dtype=int)
++    if peaks.size == 0:
++        return peaks, np.zeros(0)
++    signal = np.asarray(signal, dtype=float)
++    half = max(int(np.rint(0.06 * sampling_rate)), 2)
++    n = len(signal)
++    inside = (peaks - half >= 0) & (peaks + half < n)
++    idx = peaks[inside]
++    quality = np.ones(len(peaks))
++    if idx.size < 5:
++        return peaks, quality
++
++    offsets = np.arange(-half, half + 1)
++    W = signal[idx[:, None] + offsets[None, :]]
++    W = np.where(np.isfinite(W), W, 0.0)
++    tt = offsets - offsets.mean()
++    slope = (W * tt[None, :]).sum(axis=1) / (tt ** 2).sum()
++    W = W - W.mean(axis=1, keepdims=True) - slope[:, None] * tt[None, :]
++    norms = np.sqrt((W ** 2).sum(axis=1))
++    valid = norms > 1e-12
++    Wn = np.zeros_like(W)
++    Wn[valid] = W[valid] / norms[valid, None]
++
++    keep = valid.copy()
++    corr = np.zeros(idx.size)
++    for _ in range(rounds):
++        if keep.sum() < 3:
++            keep = valid.copy()
++            break
++        T = np.median(Wn[keep], axis=0)
++        T = T - T.mean()
++        tn = np.sqrt((T ** 2).sum())
++        if tn <= 1e-12:
++            break
++        corr = Wn @ (T / tn)
++        keep = valid & (corr >= min_corr)
++
++    quality[np.flatnonzero(inside)] = corr
++    drop = np.zeros(len(peaks), dtype=bool)
++    drop[np.flatnonzero(inside)] = ~keep
++    return peaks[~drop], quality[~drop]
++
++
++def _ecg_findpeaks_robust_pairsuppress(peaks, quality, sampling_rate, frac=0.4):
++    """Where two candidates are closer than ``frac`` times the median interval, keep the one with
++    the higher quality (ties keep the earlier one). Electrode-motion bursts often produce a second
++    detection a short distance from a real beat; this keeps the better-shaped of the two.
++    """
++    peaks = np.asarray(peaks, dtype=int)
++    if peaks.size < 5:
++        return peaks
++    rr_min = frac * np.median(np.diff(peaks))
++    kept_p = [int(peaks[0])]
++    kept_q = [float(quality[0])]
++    for p, q in zip(peaks[1:], quality[1:]):
++        if p - kept_p[-1] < rr_min:
++            if q > kept_q[-1]:
++                kept_p[-1], kept_q[-1] = int(p), float(q)
++            continue
++        kept_p.append(int(p))
++        kept_q.append(float(q))
++    return np.asarray(kept_p, dtype=int)
++
++
+ # =============================================================================
+ # Kahmis
+ # =============================================================================

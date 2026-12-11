@@ -1,0 +1,8 @@
+{
+  "status": "decided 2026-11-21; frozen with brain/objective.md",
+  "minimum_pct": 10, "target_pct": 20,
+  "clean_f1_change": 0.002, "muscle_f1_change": 0.002, "wander_f1_change": 0.002,
+  "clean_v_change_pp": 0.5, "em_v_change_pp": 2,
+  "clean_af_change_pp": 0.5, "em_af_change_pp": 2,
+  "runtime_ratio": 2
+}

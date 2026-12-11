@@ -1,0 +1,11 @@
+# Python 3.13. The offline scripts (check_example.py, score.py, verify.py) need none of these.
+# The evaluation code and setup/check_start.py need these plus an editable install of the
+# pinned NeuroKit2 checkout (see vendor/upstream.json).
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.1.1
+scikit-learn==1.9.1
+PyWavelets==1.10.0
+matplotlib==3.11.2
+wfdb==4.3.1
+pytest==9.2.0

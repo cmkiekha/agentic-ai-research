@@ -1,0 +1,1 @@
+Missed beats are usually a real candidate that lost the refractory choice, so I'll compare template scores inside those clusters before changing the rule.

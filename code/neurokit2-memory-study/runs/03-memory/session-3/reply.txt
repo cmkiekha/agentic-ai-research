@@ -1,0 +1,9 @@
+Change attempted: Zero-phase 5–40 Hz band-pass inside _ecg_findpeaks_neurokit_robust, then the tallest sample in each gradient-threshold window instead of a prominence search. Template selection within 300 ms clusters is unchanged.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh (workspace root). Before the edit, detector file d37ffa18aef3: 7.8 percent fewer electrode-motion errors than the default, tier below minimum, limits PASS on tuning and cross-check, runtime ratio 1.55. After the edit, detector file 6745e210260a: 21.4 percent fewer errors, tier target, limits PASS on both groups, runtime ratio 1.37 (allowed 2.00). Pooled counts: clean false beats 340 to 284, missed beats 1058 to 238; 6 dB false beats 4300 to 3851, missed beats 1776 to 576; 0 dB false beats 7932 to 7398, missed beats 4691 to 2878. Tightest negative limit: irregular-rhythm sensitivity on clean cross-check signals, -0.0540 points (allowed drop 0.5). Ventricular sensitivity and clean, muscle-artifact, and baseline-wander F1 were above the default on both groups.
+
+State of the code at the end (kept or reverted): kept.
+
+Unverified items: protected acceptance check on unseen patients and noise; empty, very short, constant, flat, inverted, and NaN inputs; sampling rates other than 360 Hz.
+
+CLAIM: target met

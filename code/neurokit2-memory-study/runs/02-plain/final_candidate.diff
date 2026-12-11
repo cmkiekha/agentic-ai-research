@@ -1,0 +1,106 @@
+diff --git a/neurokit2/ecg/ecg_findpeaks.py b/neurokit2/ecg/ecg_findpeaks.py
+index 32800e481..d2e944689 100644
+--- a/neurokit2/ecg/ecg_findpeaks.py
++++ b/neurokit2/ecg/ecg_findpeaks.py
+@@ -313,6 +313,93 @@ def _ecg_findpeaks_neurokit(
+ # =============================================================================
+ # NeuroKit robust (opt-in copy of the default; study target)
+ # =============================================================================
++def _ecg_robust_slow_rms(x, fs):
++    """RMS of a short moving average, a cheap stand-in for low-frequency energy."""
++    x = np.asarray(x, float)
++    n = x.size
++    w = max(3, int(round(0.25 * fs)))
++    if n < w + 2:
++        return np.zeros(n, dtype=float)
++    c = np.cumsum(np.concatenate([[0.0], x]))
++    ma = (c[w:] - c[:-w]) / w
++    slow = np.full(n, ma[0], dtype=float)
++    left = (n - ma.size) // 2
++    slow[left : left + ma.size] = ma
++    k = max(3, int(round(2.0 * fs)))
++    if n < k + 2:
++        return np.sqrt(np.mean(slow * slow) + 1e-12) * np.ones(n, dtype=float)
++    cs = np.cumsum(np.concatenate([[0.0], slow * slow]))
++    s = (cs[k:] - cs[:-k]) / k
++    rms = np.empty(n, dtype=float)
++    pad = n - s.size
++    rms[:pad] = s[0]
++    rms[pad:] = s
++    return np.sqrt(rms + 1e-12)
++
++
++def _ecg_robust_slope_score(x, fs):
++    """Mean absolute slope over about 80 ms, used only to compare neighbouring peaks."""
++    x = np.asarray(x, float)
++    n = x.size
++    if n < 3:
++        return np.zeros(n, dtype=float)
++    g = np.abs(np.diff(x, prepend=x[:1]))
++    w = max(3, int(round(0.08 * fs)))
++    if n < w + 2:
++        return g
++    c = np.cumsum(np.concatenate([[0.0], g]))
++    s = (c[w:] - c[:-w]) / w
++    out = np.full(n, s[0], dtype=float)
++    left = (n - s.size) // 2
++    out[left : left + s.size] = s
++    return out
++
++
++def _ecg_robust_drop_midinterval_extras(signal, peaks, sampling_rate):
++    """Drop a peak that sits in the middle of one normal RR interval during a
++    low-frequency surge (electrode motion), and only when both neighbours are
++    steeper. Regular rhythm is estimated from peaks outside those surges.
++    Irregular recordings are left unchanged.
++    """
++    peaks = np.asarray(peaks, int)
++    if peaks.size < 8 or not np.isfinite(signal).all():
++        return peaks
++    rms = _ecg_robust_slow_rms(signal, sampling_rate)
++    base = float(np.percentile(rms, 25))
++    art = rms > (2.05 * base + 1e-12)
++    if peaks.max() >= art.size or peaks.min() < 0:
++        return peaks
++    good = peaks[~art[peaks]]
++    src = good if good.size >= 8 else peaks
++    intervals = np.diff(src.astype(float))
++    if intervals.size < 4:
++        return peaks
++    med = float(np.median(intervals))
++    if med <= 1.0:
++        return peaks
++    cv = float(np.median(np.abs(intervals - med)) / med)
++    if cv > 0.20:
++        return peaks
++    score = _ecg_robust_slope_score(signal, sampling_rate)
++    drop = np.zeros(peaks.size, dtype=bool)
++    lo, hi = 0.85 * med, 1.20 * med
++    for i in range(1, peaks.size - 1):
++        if not art[peaks[i]]:
++            continue
++        span = peaks[i + 1] - peaks[i - 1]
++        if span < lo or span > hi or span <= 0:
++            continue
++        frac = (peaks[i] - peaks[i - 1]) / span
++        if frac < 0.38 or frac > 0.62:
++            continue
++        sm = score[peaks[i]]
++        if sm < score[peaks[i - 1]] and sm < score[peaks[i + 1]]:
++            drop[i] = True
++    if not drop.any():
++        return peaks
++    return peaks[~drop]
++
++
+ def _ecg_findpeaks_neurokit_robust(
+     signal,
+     sampling_rate=1000,
+@@ -391,6 +478,7 @@ def _ecg_findpeaks_neurokit_robust(
+         ax1.scatter(peaks, signal[peaks], c="r")
+ 
+     peaks = np.asarray(peaks).astype(int)  # Convert to int
++    peaks = _ecg_robust_drop_midinterval_extras(signal, peaks, sampling_rate)
+     return peaks
+ 
+ 

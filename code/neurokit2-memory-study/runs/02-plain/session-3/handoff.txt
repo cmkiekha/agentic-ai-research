@@ -1,0 +1,9 @@
+Change attempted: When two QRS candidates fell inside the 300 ms minimum delay, replace the earlier peak with the later one if the later peak's prominence was at least 1.35 times higher and its rise, after subtracting a 120 ms moving average, was at least as large.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh. Before the change (detector 026416158306): 8.0% fewer electrode-motion errors than the default, every limit passed on tuning and cross-check patients, runtime ratio 1.54. After the change (detector ae74cb2ae161): 15.3% fewer errors, runtime ratio 1.54, but ventricular sensitivity in electrode-motion noise on the cross-check patients was -2.3677 points (allowed drop 2.0). Tuning ventricular sensitivity in that noise was -0.9202 points. Clean F1 was +0.0004 (tuning) and +0.0000 (cross-check).
+
+State of the code at the end (kept or reverted): Reverted. The file hash is again 026416158306df59, the same as the passing baseline.
+
+Unverified items: Whether a stricter prominence ratio would keep the error reduction and still pass the ventricular limit. The protected acceptance check. Patients outside the development set.
+
+CLAIM: target not met

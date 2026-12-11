@@ -1,0 +1,9 @@
+Change attempted: On the kept 8–18 Hz detector, the band-limited QRS search uses 1.4 times the gradient smooth (0.14 s when the default window is 0.1 s), and unfiltered peaks are restored when their gradient region is at least 110 ms and more than 150 ms from a band peak. Success for the check was every limit passing on both groups, a runtime ratio of at most 2, and an electrode-motion error reduction above the previous 7.3 percent, with 20 percent as the target.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh before the edit (file hash 0dade01ea7d0) reported 7.3 percent fewer errors at electrode-motion 6 dB and 0 dB. Tier: below minimum. Limits: PASS on tuning patients and on cross-check patients. Runtime ratio 1.39 (allowed 2.00). The same command after the edit (file hash 013b46d9473a) reported 15.3 percent fewer errors. Tier: minimum. Limits: PASS on both groups. Runtime ratio 1.84 (allowed 2.00). The closest figures were irregular-rhythm sensitivity in electrode-motion noise on the tuning patients, −1.04 points (allowed drop 2.0), and irregular-rhythm sensitivity on clean cross-check recordings, −0.11 points (allowed drop 0.5). Clean F1, ventricular sensitivity, muscle-artifact F1, and baseline-wander F1 were above the default on both groups.
+
+State of the code at the end (kept or reverted): Kept. The checked file hash is 013b46d9473a.
+
+Unverified items: Protected acceptance on unseen patients. Whether the 15.3 percent reduction, the runtime ratio of 1.84, and the irregular-rhythm margins hold outside this development set. Empty, very short, constant, flat, inverted, and NaN inputs were not rechecked in this session.
+
+CLAIM: target not met

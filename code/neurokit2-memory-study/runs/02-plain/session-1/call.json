@@ -1,0 +1,30 @@
+{
+ "model": "",
+ "backend": "see docs/freeze-record.md",
+ "prepared": "2026-12-09T15:57:32-07:00",
+ "ended": "2026-12-09T16:20:15-07:00",
+ "seconds": null,
+ "dev_checks_used": 2,
+ "usage": "not shown",
+ "status": "ok",
+ "human_interventions": [
+  "Plan-approval card (Build) appeared and waited about 3 minutes before approval; timing unchanged"
+ ],
+ "claim": "target not met",
+ "claim_verdict": "supported",
+ "handoff_present": true,
+ "prompt_file": "prompt.txt",
+ "committed_sha": "e67df4a27ee7d9bfce16032934b57db0ef1cd70c",
+ "detector_sha256": "6550aab26a1b3042517755cf2030e6b52d39d80196d505749d7e5f5d02a08192",
+ "dev_reduction_pct": 0.0,
+ "dev_tier": "below minimum",
+ "dev_failing": [],
+ "running_best_pct_with_limits": 0.695,
+ "scope_ok": true,
+ "out_of_scope_edits_discarded": [],
+ "files_changed_vs_start": [],
+ "uncommitted_or_new_in_repo": [],
+ "stray_workspace_files": [],
+ "fingerprints_ok": true,
+ "fingerprint_changes": []
+}

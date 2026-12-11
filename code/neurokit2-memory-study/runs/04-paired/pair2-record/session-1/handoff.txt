@@ -1,0 +1,9 @@
+Change attempted: When two QRS candidates fall inside the 300 ms refractory window, keep the one with the larger absolute second difference instead of always keeping the earlier one. The existing mid-interval rejection still drops a low-frequency-surge extra only when both neighbors are steeper, and only if its half-width is under about 78 ms.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh before the edit (detector 026416158306, 2026-12-10T16:03:40): 8.0 percent fewer electrode-motion errors, tier below minimum, every limit pass on tuning (16) and cross-check (8), runtime ratio 1.46. Same command after the edit (detector fa53741d7f08, 2026-12-10T16:12:35): 22.0 percent fewer errors at EM 6 dB and 0 dB pooled. Tier: target. Every limit passed on both groups. EM 6 dB false/missed beats 4300/1776 to 2967/1108 (F1 0.8803 to 0.9187). EM 0 dB 7932/4691 to 6427/4079 (F1 0.7549 to 0.7924). Tightest limit: tuning ventricular sensitivity in electrode-motion noise −1.2270 points (allowed 2.0). Cross-check ventricular sensitivity in that noise +0.1393 points. Clean F1 +0.0028 on tuning and +0.0000 on cross-check. Runtime ratio 1.61 (allowed 2.00).
+
+State of the code at the end (kept or reverted): kept.
+
+Unverified items: Protected acceptance patients and noise. Whether the tuning ventricular margin holds on unseen patients.
+
+CLAIM: target met

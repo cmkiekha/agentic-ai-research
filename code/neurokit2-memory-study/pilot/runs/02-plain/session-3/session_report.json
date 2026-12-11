@@ -1,0 +1,22 @@
+{
+ "run": "B2",
+ "session": 3,
+ "arm": "B",
+ "changed_in_repo": [
+  "M neurokit2/ecg/ecg_findpeaks.py"
+ ],
+ "stray_workspace_files": [],
+ "fingerprints_ok": true,
+ "fingerprint_changes": [],
+ "files_changed_vs_start": [
+  "neurokit2/ecg/ecg_findpeaks.py"
+ ],
+ "scope_ok": true,
+ "diff_lines": 150,
+ "checks_used": 3,
+ "dev_score": 7.886,
+ "dev_tier": "below minimum",
+ "dev_limits_ok": true,
+ "dev_failing": [],
+ "sha": "487652a4dd2341f3"
+}

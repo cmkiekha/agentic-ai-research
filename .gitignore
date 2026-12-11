@@ -1,0 +1,65 @@
+# Credentials and secrets (never commit; use .env.example for templates)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+.netrc
+.npmrc
+.pypirc
+credentials*.json
+*credentials*.json
+service-account*.json
+*_secret*.json
+client_secret*.json
+secrets.*
+*.secret
+token.json
+*.token
+.aws/
+.ssh/
+.gcloud/
+
+# Python cache and build output
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Data too large or sensitive for git
+data/raw/
+*.sqlite
+*.db
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Downloaded datasets (fetch with the scripts; see code READMEs)
+mitdb/

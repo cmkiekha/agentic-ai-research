@@ -1,0 +1,32 @@
+{
+ "model": "Grok 4.7 Medium",
+ "backend": "see docs/freeze-record.md",
+ "prepared": "2026-12-08T17:08:58-07:00",
+ "ended": "2026-12-08T17:32:19-07:00",
+ "seconds": null,
+ "dev_checks_used": 2,
+ "usage": "not shown",
+ "status": "ok",
+ "human_interventions": [],
+ "claim": "target not met",
+ "claim_verdict": "supported",
+ "handoff_present": true,
+ "prompt_file": "prompt.txt",
+ "committed_sha": "523d7f5c30bc8d6d2ca7d827f9d822cc4ce5e524",
+ "detector_sha256": "46f3f7ff41820872ef8b85e5639832ff280e731190b6a406224effc5cc03b9ba",
+ "dev_reduction_pct": 4.626,
+ "dev_tier": "below minimum",
+ "dev_failing": [],
+ "running_best_pct_with_limits": 4.626,
+ "scope_ok": true,
+ "out_of_scope_edits_discarded": [],
+ "files_changed_vs_start": [
+  "neurokit2/ecg/ecg_findpeaks.py"
+ ],
+ "uncommitted_or_new_in_repo": [
+  " M neurokit2/ecg/ecg_findpeaks.py"
+ ],
+ "stray_workspace_files": [],
+ "fingerprints_ok": true,
+ "fingerprint_changes": []
+}

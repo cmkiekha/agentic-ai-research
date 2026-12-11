@@ -1,0 +1,9 @@
+Change attempted: After the existing 0.2 s moving-average removal, drop an inserted peak when both neighboring RR intervals are under 0.62 times the local RR median, their sum is 0.80–1.25 times that median, the peak’s half-amplitude width is at most 22 samples at 360 Hz (scaled by rate), and its lesser side-slope is under 0.65 times the steeper neighbor. A later rewrite of the same rule was tried only to cut runtime.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh in the workspace root. Baseline, before the edit: 4.6% fewer electrode-motion errors than the default, all limits passing on tuning and cross-check patients, runtime ratio 1.04. Kept edit: 7.3% fewer errors (EM 6 dB false/missed beats 3800/1356, EM 0 dB 7797/4381, versus default 4300/1776 and 7932/4691). All limits passed. Tightest measured values: tuning clean F1 +0.0032, cross-check irregular-rhythm sensitivity on clean signals −0.0540 points, runtime ratio 1.76. The speed rewrite scored the same 7.3% and the same beat counts, but runtime ratio 2.03, so the runtime limit failed.
+
+State of the code at the end (kept or reverted): Kept the inserted-peak rejection that passed at 7.3% and runtime 1.76. Reverted the slower rewrite.
+
+Unverified items: Performance on the protected acceptance set is unknown. A repeat runtime measurement of the kept file is unknown. Behavior at sampling rates other than 360 Hz, and on empty, flat, inverted, or NaN inputs, is unknown. Stronger highpass and bandpass settings were not submitted to sh bench/run_check.sh.
+
+CLAIM: target not met

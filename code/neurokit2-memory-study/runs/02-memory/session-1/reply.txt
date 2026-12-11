@@ -1,0 +1,7 @@
+I'll start by reading the objective and handoff so I can continue from the recorded evidence.
+
+The handoff has no earlier measurements, so I'll read the robust detector and run the development check before changing anything.
+
+The robust detector is still a copy of the default. I'll run the development check for a baseline, and look at where the default's errors sit.
+
+The development check needs the study Python outside the sandbox, so I’m rerunning it with full permissions.

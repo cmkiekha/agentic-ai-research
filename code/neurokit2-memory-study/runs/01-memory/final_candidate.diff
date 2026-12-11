@@ -1,0 +1,107 @@
+diff --git a/neurokit2/ecg/ecg_findpeaks.py b/neurokit2/ecg/ecg_findpeaks.py
+index 32800e481..369dbd097 100644
+--- a/neurokit2/ecg/ecg_findpeaks.py
++++ b/neurokit2/ecg/ecg_findpeaks.py
+@@ -313,6 +313,70 @@ def _ecg_findpeaks_neurokit(
+ # =============================================================================
+ # NeuroKit robust (opt-in copy of the default; study target)
+ # =============================================================================
++def _ecg_robust_local_slope(absgrad, peak, sampling_rate):
++    """Peak absolute gradient in a short window around one candidate.
++
++    Electrode-motion spikes that steal the refractory period are often less
++    steep than the nearby QRS. The window is 40 ms, wide enough for a QRS
++    upstroke and short enough that a broad motion wave does not fill it.
++    """
++    half = max(int(round(0.04 * sampling_rate)), 1)
++    left = max(0, int(peak) - half)
++    right = min(len(absgrad), int(peak) + half + 1)
++    if right <= left:
++        return 0.0
++    return float(np.max(absgrad[left:right]))
++
++
++def _ecg_robust_resolve_peaks(peaks, slopes, mindelay):
++    """Keep one peak per refractory period, then drop an inserted false beat.
++
++    Within the refractory gap, the steeper candidate stays. A later, weaker peak
++    whose two neighbouring intervals are both short and sum to one normal RR is
++    treated as an electrode-motion beat placed between two real ones. The normal
++    RR is the median of the longer half of the detected intervals, so a minority
++    of extras does not pull it down to half a cycle. The middle peak is removed
++    only when it is clearly less steep than both neighbours.
++    """
++    if len(peaks) == 0:
++        return np.array([], dtype=int)
++
++    kept_p = []
++    kept_s = []
++    for peak, slope in zip(peaks, slopes):
++        if not kept_p or peak - kept_p[-1] > mindelay:
++            kept_p.append(int(peak))
++            kept_s.append(float(slope))
++        elif slope > kept_s[-1]:
++            kept_p[-1] = int(peak)
++            kept_s[-1] = float(slope)
++
++    if len(kept_p) < 5:
++        return np.asarray(kept_p, dtype=int)
++
++    intervals = np.diff(np.asarray(kept_p, dtype=float))
++    median_interval = np.median(intervals)
++    longer = intervals[intervals >= median_interval]
++    normal_rr = float(np.median(longer)) if longer.size else float(median_interval)
++    if not np.isfinite(normal_rr) or normal_rr <= 0:
++        return np.asarray(kept_p, dtype=int)
++
++    # Tuned on the development check: strict enough that clean, ventricular
++    # and irregular beats are kept, loose enough to remove mid-interval extras.
++    low, high, tol, beta = 0.28, 0.72, 0.15, 0.65
++    drop = np.zeros(len(kept_p), dtype=bool)
++    steep = np.asarray(kept_s, dtype=float)
++    for i in range(len(intervals) - 1):
++        left, right = intervals[i], intervals[i + 1]
++        if not (low * normal_rr < left < high * normal_rr and low * normal_rr < right < high * normal_rr):
++            continue
++        if abs((left + right) - normal_rr) > tol * normal_rr:
++            continue
++        if steep[i + 1] < beta * min(steep[i], steep[i + 2]):
++            drop[i + 1] = True
++    return np.asarray([peak for peak, reject in zip(kept_p, drop) if not reject], dtype=int)
++
++
+ def _ecg_findpeaks_neurokit_robust(
+     signal,
+     sampling_rate=1000,
+@@ -361,7 +425,8 @@ def _ecg_findpeaks_neurokit_robust(
+     # Identify R-peaks within QRS (ignore QRS that are too short).
+     num_qrs = min(beg_qrs.size, end_qrs.size)
+     min_len = np.mean(end_qrs[:num_qrs] - beg_qrs[:num_qrs]) * minlenweight
+-    peaks = [0]
++    cand_peaks = []
++    cand_slopes = []
+ 
+     for i in range(num_qrs):
+         beg = beg_qrs[i]
+@@ -381,16 +446,15 @@ def _ecg_findpeaks_neurokit_robust(
+         if locmax.size > 0:
+             # Identify most prominent local maximum.
+             peak = beg + locmax[np.argmax(props["prominences"])]
+-            # Enforce minimum delay between peaks.
+-            if peak - peaks[-1] > mindelay:
+-                peaks.append(peak)
++            cand_peaks.append(peak)
++            cand_slopes.append(_ecg_robust_local_slope(absgrad, peak, sampling_rate))
+ 
+-    peaks.pop(0)
++    # Refractory period is applied in the resolver, which also drops inserted extras.
++    peaks = _ecg_robust_resolve_peaks(cand_peaks, cand_slopes, mindelay)
+ 
+-    if show is True:
++    if show is True and peaks.size:
+         ax1.scatter(peaks, signal[peaks], c="r")
+ 
+-    peaks = np.asarray(peaks).astype(int)  # Convert to int
+     return peaks
+ 
+ 

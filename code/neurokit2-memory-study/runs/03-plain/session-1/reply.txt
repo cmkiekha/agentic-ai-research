@@ -1,0 +1,9 @@
+Change attempted: None in _ecg_findpeaks_neurokit_robust. A private comparison of peak width, curvature, and an 8–16 Hz preprocessor was run outside the detector and then discarded. No rule both removed electrode-motion errors and spared ventricular beats.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh on the unchanged file (6550aab26a1b). Electrode-motion errors at 6 dB and 0 dB: 0.0 percent fewer than the default. Tier: below minimum. Limits: PASS on tuning patients and on cross-check patients. Runtime ratio 0.99. Counts matched the default (EM 6 dB: false beats 4300, missed beats 1776, F1 0.8803; EM 0 dB: false beats 7932, missed beats 4691, F1 0.7549).
+
+State of the code at the end (kept or reverted): Kept unchanged. No detector edit to revert.
+
+Unverified items: Protected acceptance check. Official-check result of any preprocessor or peak-selection change (none was written into the detector). Whether a half-width rescue would pass ventricular and muscle-artifact limits.
+
+CLAIM: target not met

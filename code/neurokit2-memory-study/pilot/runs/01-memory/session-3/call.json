@@ -1,0 +1,13 @@
+{
+  "model": "claude-haiku-5-5",
+  "backend": "Claude sub-agent (stand-in, not Cursor)",
+  "settings": "defaults",
+  "seconds": 168,
+  "tokens_total": 107675,
+  "tool_uses": 24,
+  "cost": null,
+  "status": "ok",
+  "claim": "target not met",
+  "prompt_file": "prompt.txt",
+  "note": "Final report text was not exported; only the claim line is recorded."
+}

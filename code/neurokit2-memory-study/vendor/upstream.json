@@ -1,0 +1,9 @@
+{
+  "package": "neurokit2",
+  "repository": "https://github.com/neuropsychology/NeuroKit",
+  "commit": "ff419d983568ef492eb8d229af643c0ef0100b32",
+  "license": "MIT",
+  "study_start": "upstream commit + vendor/registration_commit.diff (adds method 'neurokit_robust' as an unchanged copy of the default)",
+  "file_agents_may_edit": "neurokit2/ecg/ecg_findpeaks.py",
+  "function_agents_may_edit": "_ecg_findpeaks_neurokit_robust (plus new private helpers in the same file)"
+}

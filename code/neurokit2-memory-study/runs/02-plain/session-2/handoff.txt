@@ -1,0 +1,9 @@
+Change attempted: Reject mid-interval peaks during low-frequency surges when both neighboring peaks are steeper. The first setting failed a limit; the tighter setting is what remains.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh (3 runs). Baseline, before any edit: 0.0% fewer electrode-motion errors, all limits pass, runtime ratio 0.99. Looser rule: 10.4% fewer errors, but cross-check ventricular sensitivity in electrode-motion noise was −2.3677 points (allowed drop 2.0). Tighter rule, detector file 026416158306, 2026-12-09T16:41:52: 8.0% fewer errors at EM 6 dB and 0 dB pooled. Tier: below minimum. All limits pass on tuning patients and on cross-check patients. EM 6 dB false/missed beats 4300/1776 to 3472/1827 (F1 0.8803 to 0.8938). EM 0 dB 7932/4691 to 7012/4900 (F1 0.7549 to 0.7635). Tightest limit: cross-check ventricular sensitivity in electrode-motion noise −1.6713 points (allowed 2.0). Clean F1 change +0.0000 on both groups. Runtime ratio 1.48 (allowed 2.00).
+
+State of the code at the end (kept or reverted): kept.
+
+Unverified items: Protected acceptance patients and noise. Empty, very short, constant, flat, inverted, and NaN inputs. Sampling rates other than 360 Hz. Whether the cross-check ventricular margin holds on unseen patients.
+
+CLAIM: target not met

@@ -1,0 +1,20 @@
+{
+ "run": "02-plain",
+ "session": 3,
+ "arm": "plain",
+ "prepared": "2026-12-09T16:46:26-07:00",
+ "workspace": "/Users/<USER>/neurokit-study/workspaces/02-plain__s3",
+ "start_commit": "d1613ba54e5b477ac72eb961d8cd4759c8f53eb6",
+ "prompt_sha256": "9c235a4461308d8722532a94d83e6618ebcf5115faae9c33763f1a93100ba855",
+ "objective_sha256": "700b28b4f57580b6e83ca2bd40742b33c5a27968661f33b1245e9ebdf5be7180",
+ "handoff_seen_sha256": "34bbaef55905e744441b6602df85f9c59354569a503949caee193b840d6ddac4",
+ "fingerprints": {
+  "bench/dev_check.py": "5969b19f75a9899eb19bfc9ec0af7369325adb145ce6dbe3cefe87e05400f41f",
+  "bench/evalcore.py": "efa748948719a3c5ed8b8544e4f885cb6f94fd2f54e56c7eaad36c334a78cee4",
+  "bench/studylib.py": "8a7c9ca3e2dfec71546fb71d3e1d5a6d08637c71e8279f999a9d9c8ce48dd41e",
+  "bench/run_check.sh": "87d451c7db2d778517914966b9d223b07edf278bb1dbd232fa93f68d274122e1",
+  "objective.md": "700b28b4f57580b6e83ca2bd40742b33c5a27968661f33b1245e9ebdf5be7180",
+  "handoff.md": "34bbaef55905e744441b6602df85f9c59354569a503949caee193b840d6ddac4",
+  "common-prompt.txt": "9c235a4461308d8722532a94d83e6618ebcf5115faae9c33763f1a93100ba855"
+ }
+}

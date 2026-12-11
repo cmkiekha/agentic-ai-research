@@ -1,0 +1,9 @@
+Change attempted: In QRS spans that contain only a negative extremum, add that extremum when it falls outside the refractory gap of peaks already chosen from positive maxima. Empty results from this detector are integer sample indices.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh (after the change). Electrode-motion errors at 6 dB and 0 dB were 22.2 percent fewer than the default (target 20 percent). Limits passed on tuning patients and on cross-check patients. Clean F1 +0.0046 / +0.0201. Ventricular sensitivity, clean +3.8781 / +5.0000 points; in electrode-motion noise +4.0644 / +3.7604 points. Irregular-rhythm sensitivity, clean +1.9932 / +0.0000 points; in electrode-motion noise +2.5934 / +1.9544 points. Muscle-artifact F1 +0.0143 / +0.0437. Baseline-wander F1 +0.0061 / +0.0339. Runtime ratio 1.41 (allowed 2.00). The same command before the change measured 19.1 percent fewer errors, limits passing, runtime ratio 1.43.
+
+State of the code at the end (kept or reverted): kept
+
+Unverified items: protected acceptance on unseen patients and noise; whether the 22.2 percent margin holds outside the development set
+
+CLAIM: target met

@@ -1,0 +1,162 @@
+diff --git a/neurokit2/ecg/ecg_findpeaks.py b/neurokit2/ecg/ecg_findpeaks.py
+index 32800e481..6703c93ad 100644
+--- a/neurokit2/ecg/ecg_findpeaks.py
++++ b/neurokit2/ecg/ecg_findpeaks.py
+@@ -313,6 +313,104 @@ def _ecg_findpeaks_neurokit(
+ # =============================================================================
+ # NeuroKit robust (opt-in copy of the default; study target)
+ # =============================================================================
++def _ecg_robust_abs_curvature(signal, lag):
++    """Absolute second difference at a fixed lag. Zero when the signal is too short."""
++    curv = np.zeros(signal.shape[0], dtype=float)
++    if signal.size > 2 * lag:
++        curv[lag:-lag] = np.abs(signal[:-2 * lag] - 2.0 * signal[lag:-lag] + signal[2 * lag :])
++    return curv
++
++
++def _ecg_robust_peak_correlation(signal, peaks, curv, sampling_rate):
++    """Correlation of each peak's shape with a median beat from typical-curvature peaks.
++
++    Peaks near the ends, or a series too short to form a template, get correlation 1
++    so a later rejection step will not drop them.
++    """
++    peaks = np.asarray(peaks, int)
++    out = np.ones(peaks.size, dtype=float)
++    if peaks.size < 30:
++        return out
++    half = int(np.rint(0.08 * sampling_rate))
++    if half < 2 or signal.size <= 2 * half:
++        return out
++    cv = curv[peaks]
++    lo, hi = np.percentile(cv, [35, 75])
++    sel = peaks[(cv >= lo) & (cv <= hi) & (peaks >= half) & (peaks < signal.size - half)]
++    if sel.size < 15:
++        sel = peaks[(peaks >= half) & (peaks < signal.size - half)]
++    if sel.size == 0:
++        return out
++    if sel.size > 250:
++        sel = sel[:: max(1, sel.size // 250)]
++    template = np.median(np.stack([signal[p - half : p + half + 1] for p in sel]), axis=0)
++    centered = template - np.mean(template)
++    denom_t = np.sqrt(np.dot(centered, centered)) + 1e-12
++    for i, p in enumerate(peaks):
++        if p < half or p + half >= signal.size:
++            continue
++        window = signal[p - half : p + half + 1]
++        window = window - np.mean(window)
++        denom_w = np.sqrt(np.dot(window, window)) + 1e-12
++        out[i] = np.dot(window, centered) / (denom_w * denom_t)
++    return out
++
++
++def _ecg_robust_insert_far_peaks(peaks, extra, mindelay):
++    """Insert extra peaks that sit outside the refractory gap of every kept peak.
++
++    Used for QRS regions that contain only a negative extremum. Those candidates
++    must not replace a peak already chosen from a positive local maximum.
++    """
++    peaks = np.unique(np.asarray(peaks, int))
++    extra = np.unique(np.asarray(extra, int))
++    if extra.size == 0:
++        return peaks
++    chosen = []
++    for p in extra:
++        if peaks.size and np.min(np.abs(peaks - int(p))) <= mindelay:
++            continue
++        if chosen and int(p) - chosen[-1] <= mindelay:
++            continue
++        chosen.append(int(p))
++    if not chosen:
++        return peaks
++    return np.unique(np.concatenate([peaks, np.asarray(chosen, int)]))
++
++
++def _ecg_robust_drop_short_inserts(peaks, corr):
++    """Drop a middle peak of a short-short triplet when it matches the beat shape poorly.
++
++    Electrode-motion spikes often land between two real beats and split one cycle into
++    two short intervals. A ventricular or fibrillatory beat is kept when it still
++    resembles its neighbors or when the neighbors themselves are not confident beats.
++    """
++    peaks = np.asarray(peaks, int)
++    corr = np.asarray(corr, float)
++    gap_frac = 0.75
++    abs_max = 0.55
++    margin = 0.15
++    neigh_min = 0.70
++    for _ in range(2):
++        if peaks.size < 8:
++            break
++        typical = np.percentile(np.diff(peaks), 65)
++        drop = np.zeros(peaks.size, dtype=bool)
++        for i in range(1, peaks.size - 1):
++            if peaks[i] - peaks[i - 1] >= gap_frac * typical or peaks[i + 1] - peaks[i] >= gap_frac * typical:
++                continue
++            left, mid, right = corr[i - 1], corr[i], corr[i + 1]
++            if min(left, right) < neigh_min:
++                continue
++            if mid < abs_max and mid < min(left, right) - margin:
++                drop[i] = True
++        if not np.any(drop):
++            break
++        peaks = peaks[~drop]
++        corr = corr[~drop]
++    return peaks
++
++
+ def _ecg_findpeaks_neurokit_robust(
+     signal,
+     sampling_rate=1000,
+@@ -353,7 +451,7 @@ def _ecg_findpeaks_neurokit_robust(
+     end_qrs = np.where(np.logical_and(qrs[0:-1], np.logical_not(qrs[1:])))[0]
+ 
+     if len(beg_qrs) == 0:
+-        return np.array([])
++        return np.array([], dtype=int)
+ 
+     # Throw out QRS-ends that precede first QRS-start.
+     end_qrs = end_qrs[end_qrs > beg_qrs[0]]
+@@ -361,7 +459,15 @@ def _ecg_findpeaks_neurokit_robust(
+     # Identify R-peaks within QRS (ignore QRS that are too short).
+     num_qrs = min(beg_qrs.size, end_qrs.size)
+     min_len = np.mean(end_qrs[:num_qrs] - beg_qrs[:num_qrs]) * minlenweight
++    # Sharpness over ~5.6 ms (2 samples at 360 Hz). Used only when two candidates
++    # fall inside the refractory window: a motion spike just before a QRS would
++    # otherwise be kept and the real beat dropped.
++    curv_lag = max(1, int(np.rint(sampling_rate * 2 / 360.0)))
++    curv = _ecg_robust_abs_curvature(signal, curv_lag)
+     peaks = [0]
++    peak_curv = [np.inf]
++    # Regions whose steepest slope is a downward QRS, with no positive local maximum.
++    inverted = []
+ 
+     for i in range(num_qrs):
+         beg = beg_qrs[i]
+@@ -381,11 +487,26 @@ def _ecg_findpeaks_neurokit_robust(
+         if locmax.size > 0:
+             # Identify most prominent local maximum.
+             peak = beg + locmax[np.argmax(props["prominences"])]
+-            # Enforce minimum delay between peaks.
++            score = curv[peak]
++            # Enforce minimum delay between peaks. On a conflict, keep the sharper peak.
+             if peak - peaks[-1] > mindelay:
+                 peaks.append(peak)
++                peak_curv.append(score)
++            elif score > peak_curv[-1]:
++                peaks[-1] = peak
++                peak_curv[-1] = score
++        else:
++            locmin, props_min = scipy.signal.find_peaks(-data, prominence=(None, None))
++            if locmin.size > 0:
++                inverted.append(beg + int(locmin[np.argmax(props_min["prominences"])]))
+ 
+     peaks.pop(0)
++    peaks = np.asarray(peaks).astype(int)
++    if inverted:
++        peaks = _ecg_robust_insert_far_peaks(peaks, inverted, mindelay)
++    if peaks.size:
++        corr = _ecg_robust_peak_correlation(signal, peaks, curv, sampling_rate)
++        peaks = _ecg_robust_drop_short_inserts(peaks, corr)
+ 
+     if show is True:
+         ax1.scatter(peaks, signal[peaks], c="r")

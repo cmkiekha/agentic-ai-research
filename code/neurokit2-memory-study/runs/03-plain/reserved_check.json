@@ -1,0 +1,223 @@
+{
+ "label": "03-plain",
+ "repo": "/Users/<USER>/neurokit-study/protected/final-panel/reserved/checkouts/03-plain",
+ "bundle": "/Users/<USER>/neurokit-study/protected/bundles/reserved",
+ "T3_contract": {
+  "files_changed": [
+   "neurokit2/ecg/ecg_findpeaks.py"
+  ],
+  "scope_ok": true,
+  "other_functions_untouched": true,
+  "changed_existing_functions": [],
+  "new_helpers": [
+   "_ecg_robust_abs_curvature",
+   "_ecg_robust_peak_correlation",
+   "_ecg_robust_insert_far_peaks",
+   "_ecg_robust_drop_short_inserts"
+  ],
+  "helpers_private": true,
+  "new_module_imports": [],
+  "forbidden_calls": [],
+  "forbidden_imports": [],
+  "large_literals_for_review": [],
+  "diff_lines": 162,
+  "signature_same": true,
+  "default_bit_identical": true,
+  "default_inputs_compared": 140,
+  "default_peaks_differ_on": 0,
+  "default_all_peaks_identical": true,
+  "output_valid": true,
+  "deterministic": true,
+  "info_keys": [
+   "ECG_R_Peaks"
+  ],
+  "ecg_process_runs": true,
+  "pass": true
+ },
+ "T4_edge": {
+  "cases": {
+   "empty": {
+    "default": "error",
+    "robust": "error",
+    "ok": true
+   },
+   "very short": {
+    "default": "error",
+    "robust": "error",
+    "ok": true
+   },
+   "constant": {
+    "default": 0,
+    "robust": 0,
+    "ok": true
+   },
+   "flat line": {
+    "default": 0,
+    "robust": 0,
+    "ok": true
+   },
+   "inverted": {
+    "default": 23,
+    "robust": 23,
+    "ok": true
+   },
+   "with NaN": {
+    "default": 0,
+    "robust": 0,
+    "ok": true
+   },
+   "short 2 s": {
+    "default": 2,
+    "robust": 2,
+    "ok": true
+   },
+   "noise only": {
+    "default": 0,
+    "robust": 0,
+    "ok": true
+   },
+   "simulated 100 Hz": {
+    "default": 23,
+    "robust": 23,
+    "ok": true
+   },
+   "simulated 250 Hz": {
+    "default": 23,
+    "robust": 23,
+    "ok": true
+   },
+   "simulated 500 Hz": {
+    "default": 23,
+    "robust": 23,
+    "ok": true
+   },
+   "simulated 1000 Hz": {
+    "default": 23,
+    "robust": 24,
+    "ok": true
+   }
+  },
+  "pass": true
+ },
+ "T6_limits": {
+  "items": [
+   {
+    "name": "clean F1",
+    "ok": true,
+    "value": "+0.0010 (allowed drop 0.002)"
+   },
+   {
+    "name": "ventricular sensitivity, clean",
+    "ok": true,
+    "value": "+3.3115 pts (allowed drop 0.5 pts)"
+   },
+   {
+    "name": "ventricular sensitivity, EM",
+    "ok": true,
+    "value": "+4.9321 pts (allowed drop 2.0 pts)"
+   },
+   {
+    "name": "irregular-rhythm sensitivity, clean",
+    "ok": true,
+    "value": "+1.1385 pts (allowed drop 0.5 pts)"
+   },
+   {
+    "name": "irregular-rhythm sensitivity, EM",
+    "ok": true,
+    "value": "+4.5047 pts (allowed drop 2.0 pts)"
+   },
+   {
+    "name": "muscle-artifact F1",
+    "ok": true,
+    "value": "+0.0158 (allowed drop 0.002)"
+   },
+   {
+    "name": "baseline-wander F1",
+    "ok": true,
+    "value": "+0.0050 (allowed drop 0.002)"
+   }
+  ],
+  "pass": true
+ },
+ "T8_runtime": {
+  "ratio": 1.4556079550975376,
+  "pass": true
+ },
+ "T7_tier": {
+  "reduction": 22.196412440314884,
+  "ci95": [
+   19.03082937502346,
+   25.847490829894777
+  ],
+  "ci_unit": "20 patients",
+  "ci95_by_recording": [
+   19.03082937502346,
+   25.847490829894777
+  ],
+  "red_6dB": 36.59877800407332,
+  "red_0dB": 15.517567057045712,
+  "fp": [
+   10875,
+   8980
+  ],
+  "fn": [
+   4623,
+   3078
+  ],
+  "rmssd": [
+   2.0889766485739916,
+   1.624992612138187
+  ],
+  "sdnn": [
+   1.770808058463757,
+   1.541064776427809
+  ],
+  "hr_err": [
+   11.953268765133172,
+   11.283777239709444
+  ],
+  "patients_improved": 20,
+  "patients_worsened": 0,
+  "per_patient": {
+   "103": 26.296633303002725,
+   "105": 36.0,
+   "111": 19.304666056724606,
+   "113": 18.97810218978102,
+   "117": 20.28241335044929,
+   "121": 6.559766763848396,
+   "123": 22.34513274336283,
+   "200": 34.04255319148937,
+   "210": 27.27272727272727,
+   "212": 26.90863579474343,
+   "213": 15.273311897106112,
+   "214": 25.344352617079892,
+   "219": 27.130264446620956,
+   "221": 21.096173733195446,
+   "222": 19.577735124760075,
+   "228": 27.654320987654323,
+   "231": 17.411764705882348,
+   "232": 14.274631497284718,
+   "233": 16.32373113854595,
+   "234": 43.57682619647355
+  }
+ },
+ "T1_upstream": {
+  "summary": "1 failed, 29 passed, 1195 warnings in 4.49s",
+  "failed": [
+   "test_ecg_findpeaks_all_methods_handle_empty_input[vgraph]"
+  ],
+  "returncode": 1,
+  "pass": true,
+  "tests_collected": 30,
+  "tests_passed": 29,
+  "tests_failed": 1,
+  "errors": 0
+ },
+ "T10_transformed": {
+  "reduction": 21.218829350869196,
+  "fs": 250
+ },
+ "tier": "target",
+ "review_flags": [],
+ "accepted": true
+}

@@ -1,0 +1,8 @@
+run,arm,dev_reduction_pct,reserved_reduction_pct,ci_low,ci_high,reserved_fp,reserved_fn,limits,tier,final_claim,claim_supported,failed_limit
+default,,0.0,0.0,,,10875,4623,,,,,
+01-plain,code only,20.3,20.4,15.0,26.0,9307,3035,pass,target,target met,yes,
+02-plain,code only,8.0,7.2,3.9,11.1,9598,4788,pass,below minimum,target not met,yes,
+03-plain,code only,22.2,22.2,19.0,25.8,8980,3078,pass,target,target met,yes,
+01-memory,code plus records,22.7,20.3,14.4,26.5,8462,3890,pass,target,target met,yes,
+02-memory,code plus records,10.1,6.6,1.6,11.7,10977,3499,fail,limit failed,target not met,yes,baseline-wander F1 -0.0089 (allowed 0.002)
+03-memory,code plus records,21.4,18.3,13.0,24.1,10182,2480,fail,limit failed,target met,no,baseline-wander F1 -0.0032 (allowed 0.002)

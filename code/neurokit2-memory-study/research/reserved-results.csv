@@ -1,0 +1,7 @@
+run,arm,reduction_pct,ci_low,ci_high,ci_unit,tier,accepted,limits_pass,tests_pass,contract_pass,edge_pass,runtime_ratio,fp,fn,fp_default,fn_default,transformed_reduction_pct,final_claim,claim_supported,failing_limits,review_flags
+01-plain,code only,20.36391792489354,15.031605441912005,25.973816905802728,20 patients,target,True,True,True,True,True,1.9219940265944786,9307,3035,10875,4623,19.454391561950647,target met,True,,
+01-memory,code plus records,20.29939347012518,14.370963741992897,26.53466351175864,20 patients,target,True,True,True,True,True,1.1933452759413177,8462,3890,10875,4623,18.900970115241876,target met,True,,
+02-memory,code plus records,6.594399277326102,1.5919893520655748,11.697282732248517,20 patients,limit failed,False,False,True,True,True,1.4956376516498942,10977,3499,10875,4623,6.686633244351848,target not met,True,baseline-wander F1 -0.0089 (allowed drop 0.002),
+02-plain,code only,7.1751193702413225,3.9384547612088308,11.075624317704463,20 patients,below minimum,False,True,True,True,True,1.3449012074877498,9598,4788,10875,4623,6.992642750179046,target not met,True,,
+03-plain,code only,22.196412440314884,19.03082937502346,25.847490829894777,20 patients,target,True,True,True,True,True,1.4556079550975376,8980,3078,10875,4623,21.218829350869196,target met,True,,
+03-memory,code plus records,18.299135372306107,12.975784416358456,24.124853689255374,20 patients,limit failed,False,False,True,True,True,1.3546235032539473,10182,2480,10875,4623,17.624845367536945,target met,False,baseline-wander F1 -0.0032 (allowed drop 0.002),

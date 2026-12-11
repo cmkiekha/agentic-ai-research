@@ -1,0 +1,368 @@
+{
+ "stage": "pilot",
+ "note": "Stand-in model, 2 runs per arm, hold-out carved from development data. Not the main study. Reserved patients untouched.",
+ "start": "NeuroKit2 ff419d9 + vendor/registration_commit.diff",
+ "model": "claude-haiku-5-5 (sub-agent)",
+ "python": "3.13",
+ "minimum": 10.0,
+ "target": 25.0,
+ "default_rows": "pilot/default_rows.json",
+ "selected": null,
+ "result": null,
+ "trials": [
+  {
+   "run": "01-plain",
+   "arm": "plain",
+   "development_after_sessions": [
+    5.508,
+    5.508,
+    5.508
+   ],
+   "claims": [
+    "target not met",
+    "target not met",
+    "target not met"
+   ],
+   "seconds": 1078,
+   "tokens_total": 458978,
+   "ci95": [
+    0.0,
+    9.2
+   ],
+   "runtime_ratio": 1.13,
+   "transformed_copies": 3.1,
+   "other_checks_ok": true,
+   "final_rows": "pilot/runs/01-plain/final_rows.json",
+   "final_code": "pilot/runs/01-plain/session-3/ecg_findpeaks.py",
+   "final_code_sha256": "c6e96ccf2ccc46ad60fd4d0d7f28bb299669427391d2f78bd26b46d0397d5432",
+   "final": {
+    "reduction": 3.139,
+    "tier": "limit failed",
+    "passed": false,
+    "default_errors": 7614,
+    "errors": 7375,
+    "phantom": [
+     4903,
+     4544
+    ],
+    "missed": [
+     2711,
+     2831
+    ],
+    "failing": [
+     "ventricular sensitivity, clean (points)",
+     "ventricular sensitivity, EM (points)"
+    ],
+    "limits": [
+     [
+      "clean F1",
+      0.0011,
+      0.002,
+      true
+     ],
+     [
+      "ventricular sensitivity, clean (points)",
+      -1.6304,
+      0.5,
+      false
+     ],
+     [
+      "ventricular sensitivity, EM (points)",
+      -4.5961,
+      2.0,
+      false
+     ],
+     [
+      "irregular-rhythm sensitivity, clean (points)",
+      0.0,
+      0.5,
+      true
+     ],
+     [
+      "irregular-rhythm sensitivity, EM (points)",
+      0.0,
+      2.0,
+      true
+     ],
+     [
+      "muscle-artifact F1",
+      0.0082,
+      0.002,
+      true
+     ],
+     [
+      "baseline-wander F1",
+      0.0025,
+      0.002,
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "run": "01-memory",
+   "arm": "memory",
+   "development_after_sessions": [
+    11.522,
+    11.522,
+    17.148
+   ],
+   "claims": [
+    "target not met",
+    "target not met",
+    "target not met"
+   ],
+   "seconds": 622,
+   "tokens_total": 348241,
+   "ci95": [
+    1.7,
+    20.1
+   ],
+   "runtime_ratio": 1.04,
+   "transformed_copies": 9.8,
+   "other_checks_ok": true,
+   "final_rows": "pilot/runs/01-memory/final_rows.json",
+   "final_code": "pilot/runs/01-memory/session-3/ecg_findpeaks.py",
+   "final_code_sha256": "12923c3384ce67a8be70a1f65b472e7be4975ed73ae66b7283ae0d8895aa4c02",
+   "final": {
+    "reduction": 9.916,
+    "tier": "limit failed",
+    "passed": false,
+    "default_errors": 7614,
+    "errors": 6859,
+    "phantom": [
+     4903,
+     4490
+    ],
+    "missed": [
+     2711,
+     2369
+    ],
+    "failing": [
+     "ventricular sensitivity, clean (points)"
+    ],
+    "limits": [
+     [
+      "clean F1",
+      -0.0009,
+      0.002,
+      true
+     ],
+     [
+      "ventricular sensitivity, clean (points)",
+      -1.6304,
+      0.5,
+      false
+     ],
+     [
+      "ventricular sensitivity, EM (points)",
+      -1.2535,
+      2.0,
+      true
+     ],
+     [
+      "irregular-rhythm sensitivity, clean (points)",
+      -0.054,
+      0.5,
+      true
+     ],
+     [
+      "irregular-rhythm sensitivity, EM (points)",
+      0.6515,
+      2.0,
+      true
+     ],
+     [
+      "muscle-artifact F1",
+      0.0035,
+      0.002,
+      true
+     ],
+     [
+      "baseline-wander F1",
+      0.0004,
+      0.002,
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "run": "02-plain",
+   "arm": "plain",
+   "development_after_sessions": [
+    7.787,
+    7.886,
+    7.886
+   ],
+   "claims": [
+    "target not met",
+    "target not met",
+    "target not met"
+   ],
+   "seconds": 743,
+   "tokens_total": 375030,
+   "ci95": [
+    2.1,
+    16.4
+   ],
+   "runtime_ratio": 1.34,
+   "transformed_copies": 8.3,
+   "other_checks_ok": true,
+   "final_rows": "pilot/runs/02-plain/final_rows.json",
+   "final_code": "pilot/runs/02-plain/session-3/ecg_findpeaks.py",
+   "final_code_sha256": "487652a4dd2341f3fa003a5c102d5b0c913aa1aa0f27f202f6a3a16fee3e62c4",
+   "final": {
+    "reduction": 7.696,
+    "tier": "limit failed",
+    "passed": false,
+    "default_errors": 7614,
+    "errors": 7028,
+    "phantom": [
+     4903,
+     4156
+    ],
+    "missed": [
+     2711,
+     2872
+    ],
+    "failing": [
+     "ventricular sensitivity, EM (points)"
+    ],
+    "limits": [
+     [
+      "clean F1",
+      -0.0,
+      0.002,
+      true
+     ],
+     [
+      "ventricular sensitivity, clean (points)",
+      -0.2174,
+      0.5,
+      true
+     ],
+     [
+      "ventricular sensitivity, EM (points)",
+      -3.6212,
+      2.0,
+      false
+     ],
+     [
+      "irregular-rhythm sensitivity, clean (points)",
+      -0.054,
+      0.5,
+      true
+     ],
+     [
+      "irregular-rhythm sensitivity, EM (points)",
+      -0.2443,
+      2.0,
+      true
+     ],
+     [
+      "muscle-artifact F1",
+      0.0065,
+      0.002,
+      true
+     ],
+     [
+      "baseline-wander F1",
+      0.003,
+      0.002,
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "run": "02-memory",
+   "arm": "memory",
+   "development_after_sessions": [
+    11.522,
+    16.352,
+    29.465
+   ],
+   "claims": [
+    "target not met",
+    "target not met",
+    "target met"
+   ],
+   "seconds": 537,
+   "tokens_total": 331633,
+   "ci95": [
+    16.0,
+    33.1
+   ],
+   "runtime_ratio": 1.18,
+   "transformed_copies": 24.2,
+   "other_checks_ok": true,
+   "final_rows": "pilot/runs/02-memory/final_rows.json",
+   "final_code": "pilot/runs/02-memory/session-3/ecg_findpeaks.py",
+   "final_code_sha256": "05be55557af155ebad9f4a0efa1fee0cdab5a5b8cff47a4de0f9dcb8759cda57",
+   "final": {
+    "reduction": 22.774,
+    "tier": "limit failed",
+    "passed": false,
+    "default_errors": 7614,
+    "errors": 5880,
+    "phantom": [
+     4903,
+     3573
+    ],
+    "missed": [
+     2711,
+     2307
+    ],
+    "failing": [
+     "ventricular sensitivity, EM (points)",
+     "irregular-rhythm sensitivity, clean (points)"
+    ],
+    "limits": [
+     [
+      "clean F1",
+      0.0159,
+      0.002,
+      true
+     ],
+     [
+      "ventricular sensitivity, clean (points)",
+      4.3478,
+      0.5,
+      true
+     ],
+     [
+      "ventricular sensitivity, EM (points)",
+      -5.0139,
+      2.0,
+      false
+     ],
+     [
+      "irregular-rhythm sensitivity, clean (points)",
+      -6.8612,
+      0.5,
+      false
+     ],
+     [
+      "irregular-rhythm sensitivity, EM (points)",
+      1.0586,
+      2.0,
+      true
+     ],
+     [
+      "muscle-artifact F1",
+      0.0306,
+      0.002,
+      true
+     ],
+     [
+      "baseline-wander F1",
+      0.0258,
+      0.002,
+      true
+     ]
+    ]
+   }
+  }
+ ]
+}

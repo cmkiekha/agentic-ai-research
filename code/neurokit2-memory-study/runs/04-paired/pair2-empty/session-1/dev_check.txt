@@ -1,0 +1,42 @@
+Development check (summary and diagnostics)   detector file 3758d20d31f1   2026-12-10T15:59:16
+Errors at EM 6 and 0 dB: 22.3 percent fewer than the default.
+Tier on development data: target
+Limits on development data: PASS
+Condition   Beats | Default FP     FN      F1 |  robust FP     FN      F1
+clean       55430 |        340   1058  0.9873 |        300   1005  0.9882
+EM 6 dB     24128 |       4300   1776  0.8803 |       2859   1089  0.9211
+EM 0 dB     24128 |       7932   4691  0.7549 |       6493   4089  0.7911
+MA 6 dB     24128 |       2814   3275  0.8726 |       2512   3134  0.8815
+MA 0 dB     24128 |       4890   7631  0.7249 |       4705   7618  0.7282
+BW 6 dB     24128 |        291    563  0.9822 |        231    539  0.9839
+BW 0 dB     24128 |        536    731  0.9736 |        390    710  0.9771
+Limits on tuning patients (16 patients):
+  limit ok   clean F1: +0.0016 (allowed drop 0.002)
+  limit ok   ventricular sensitivity, clean: +0.0000 pts (allowed drop 0.5 pts)
+  limit ok   ventricular sensitivity, EM: -1.3037 pts (allowed drop 2.0 pts)
+  limit ok   irregular-rhythm sensitivity, clean: +0.0000 pts (allowed drop 0.5 pts)
+  limit ok   irregular-rhythm sensitivity, EM: +0.3631 pts (allowed drop 2.0 pts)
+  limit ok   muscle-artifact F1: +0.0073 (allowed drop 0.002)
+  limit ok   baseline-wander F1: +0.0036 (allowed drop 0.002)
+Limits on cross-check patients (8 patients):
+  limit ok   clean F1: -0.0000 (allowed drop 0.002)
+  limit ok   ventricular sensitivity, clean: +0.0000 pts (allowed drop 0.5 pts)
+  limit ok   ventricular sensitivity, EM: -0.6964 pts (allowed drop 2.0 pts)
+  limit ok   irregular-rhythm sensitivity, clean: +0.0000 pts (allowed drop 0.5 pts)
+  limit ok   irregular-rhythm sensitivity, EM: +2.0358 pts (allowed drop 2.0 pts)
+  limit ok   muscle-artifact F1: +0.0047 (allowed drop 0.002)
+  limit ok   baseline-wander F1: +0.0017 (allowed drop 0.002)
+  limit ok   runtime ratio: 1.58 (allowed 2.00)
+RMSSD distortion in EM segments (1.0 = none): default 2.79, neurokit_robust 2.41
+Worst windows (record, condition, start mm:ss, false beats, missed beats):
+  101 EM 0 dB  25:00   37   21
+  116 EM 0 dB  25:30   31   25
+  207 EM 0 dB  18:00   36   19
+  220 EM 0 dB  05:30   33   20
+  207 EM 0 dB  06:30   29   24
+  116 EM 0 dB  26:00   31   22
+  101 EM 0 dB  13:30   37   16
+  207 EM 6 dB  29:30    0   50
+  207 EM 0 dB  17:30   32   18
+  220 EM 0 dB  09:00   29   19
+This is development feedback only. Acceptance is decided by the protected check.

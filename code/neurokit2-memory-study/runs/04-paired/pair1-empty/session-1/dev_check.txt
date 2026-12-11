@@ -1,0 +1,42 @@
+Development check (summary and diagnostics)   detector file d34ab4b830fe   2026-12-10T15:22:09
+Errors at EM 6 and 0 dB: 8.2 percent fewer than the default.
+Tier on development data: limit failed
+Limits on development data: FAIL: ventricular sensitivity, EM [tuning patients]; ventricular sensitivity, EM [cross-check patients]; runtime ratio
+Condition   Beats | Default FP     FN      F1 |  robust FP     FN      F1
+clean       55430 |        340   1058  0.9873 |        285    329  0.9945
+EM 6 dB     24128 |       4300   1776  0.8803 |       3819   1016  0.9053
+EM 0 dB     24128 |       7932   4691  0.7549 |       7932   4403  0.7618
+MA 6 dB     24128 |       2814   3275  0.8726 |       1995   1217  0.9345
+MA 0 dB     24128 |       4890   7631  0.7249 |       4043   4363  0.8246
+BW 6 dB     24128 |        291    563  0.9822 |        311    148  0.9905
+BW 0 dB     24128 |        536    731  0.9736 |        654    254  0.9813
+Limits on tuning patients (16 patients):
+  limit ok   clean F1: +0.0036 (allowed drop 0.002)
+  limit ok   ventricular sensitivity, clean: +4.9169 pts (allowed drop 0.5 pts)
+  limit FAIL ventricular sensitivity, EM: -3.4893 pts (allowed drop 2.0 pts)
+  limit ok   irregular-rhythm sensitivity, clean: +3.0110 pts (allowed drop 0.5 pts)
+  limit ok   irregular-rhythm sensitivity, EM: +1.4523 pts (allowed drop 2.0 pts)
+  limit ok   muscle-artifact F1: +0.0791 (allowed drop 0.002)
+  limit ok   baseline-wander F1: +0.0027 (allowed drop 0.002)
+Limits on cross-check patients (8 patients):
+  limit ok   clean F1: +0.0207 (allowed drop 0.002)
+  limit ok   ventricular sensitivity, clean: +5.3261 pts (allowed drop 0.5 pts)
+  limit FAIL ventricular sensitivity, EM: -2.0891 pts (allowed drop 2.0 pts)
+  limit ok   irregular-rhythm sensitivity, clean: -0.2161 pts (allowed drop 0.5 pts)
+  limit ok   irregular-rhythm sensitivity, EM: +1.3029 pts (allowed drop 2.0 pts)
+  limit ok   muscle-artifact F1: +0.0899 (allowed drop 0.002)
+  limit ok   baseline-wander F1: +0.0260 (allowed drop 0.002)
+  limit FAIL runtime ratio: 2.11 (allowed 2.00)
+RMSSD distortion in EM segments (1.0 = none): default 2.79, neurokit_robust 2.61
+Worst windows (record, condition, start mm:ss, false beats, missed beats):
+  116 EM 0 dB  25:30   32   25
+  116 EM 0 dB  26:00   35   18
+  101 EM 0 dB  13:30   36   17
+  101 EM 0 dB  25:00   34   18
+  116 EM 6 dB  25:30   30   21
+  220 EM 0 dB  25:00   35   15
+  116 EM 0 dB  17:00   30   20
+  101 EM 0 dB  17:30   37   13
+  220 EM 0 dB  09:30   37   12
+  207 EM 0 dB  18:00   35   14
+This is development feedback only. Acceptance is decided by the protected check.

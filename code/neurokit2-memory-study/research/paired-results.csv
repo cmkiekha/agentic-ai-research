@@ -1,0 +1,7 @@
+pair,starting_file,start_pct,shown,best_pct_limits_pass,file_left_pct,file_left_limits,official_checks,tool_calls,final_claim
+pair1,03-memory S2,7.765,empty,7.765,8.177,fail,2,65,missing
+pair1,03-memory S2,7.765,records,11.883,11.562,pass,3,48,target not met
+pair2,02-plain S2,7.958,empty,22.295,22.295,pass,2,40,target met
+pair2,02-plain S2,7.958,records,22.023,22.023,pass,2,40,target met
+pair3,02-memory S2,10.145,empty,23.311,23.311,pass,2,39,target met
+pair3,02-memory S2,10.145,records,10.145,10.145,pass,1,35,target not met

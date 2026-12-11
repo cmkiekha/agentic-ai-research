@@ -1,0 +1,9 @@
+Change attempted: Reject a default peak unless a 4 Hz high-pass copy of the signal also has a peak within 120 ms. Offline scoring showed 2.64 percent fewer electrode-motion errors, with ventricular sensitivity in electrode-motion noise down 4.10 points on the tuning patients and clean F1 down 0.026 on the cross-check patients. Not applied.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh on the unchanged detector: 0.0 percent fewer errors at EM 6 and 0 dB than the default, tier below minimum, all limits PASS on tuning and cross-check patients, runtime ratio 1.00. Electrode-motion counts were 4300 false and 1776 missed beats at 6 dB, and 7932 false and 4691 missed beats at 0 dB.
+
+State of the code at the end (kept or reverted): kept, unchanged.
+
+Unverified items: protected acceptance check; whether any stricter artifact rule can clear 20 percent on unseen patients without breaking the ventricular and muscle-artifact margins.
+
+CLAIM: target not met

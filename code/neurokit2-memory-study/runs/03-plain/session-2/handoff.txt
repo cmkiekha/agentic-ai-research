@@ -1,0 +1,12 @@
+Change attempted: Refractory conflicts are resolved with the absolute second difference over about 5.6 ms. After that, a median beat shape (±80 ms, built from typical-curvature peaks) is used to drop a poorly correlated middle peak when both neighboring intervals are shorter than 0.75 times the 65th percentile RR and both neighbors correlate at least 0.70.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh.
+
+Unchanged copy of the default: 0.0 percent fewer electrode-motion errors. Limits passed on tuning and cross-check patients. Runtime ratio 1.09.
+Curvature conflict resolution only: 16.6 percent fewer errors. Limits passed. Runtime ratio 1.10. Tightest moves: tuning ventricular sensitivity in electrode-motion noise −0.8436 points; cross-check muscle-artifact F1 −0.0008.
+Curvature plus short-insert rejection, the code at the end: 19.1 percent fewer errors at electrode-motion 6 dB and 0 dB pooled. Tier on development data: minimum. Limits passed on both groups. Runtime ratio 1.45 (allowed 2.00). Tuning: clean F1 +0.0028; ventricular sensitivity, clean −0.2770 points; ventricular sensitivity, electrode-motion −1.4571 points; irregular-rhythm sensitivity, clean −0.3393 points; irregular-rhythm sensitivity, electrode-motion −0.1556 points; muscle-artifact F1 +0.0112; baseline-wander F1 +0.0041. Cross-check: clean F1 +0.0000; ventricular sensitivity, clean −0.1087 points; ventricular sensitivity, electrode-motion −0.1393 points; irregular-rhythm sensitivity, clean +0.0000; irregular-rhythm sensitivity, electrode-motion +1.7915 points; muscle-artifact F1 +0.0122; baseline-wander F1 +0.0048.
+State of the code at the end (kept or reverted): kept.
+
+Unverified items: Protected acceptance result: unknown. Whether 19.1 percent and the closer development limits (tuning irregular-rhythm clean −0.3393 of 0.5 points allowed; tuning ventricular electrode-motion −1.4571 of 2.0 points allowed) hold on unseen patients: unknown. Accuracy at sampling rates other than 360 Hz: unknown. Empty, very short, constant, flat, inverted, and NaN inputs raised the same exceptions as the default or returned peaks in a separate smoke test; that behavior is not part of the development check.
+
+CLAIM: target not met

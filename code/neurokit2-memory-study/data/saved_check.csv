@@ -1,0 +1,3 @@
+condition,beats,default_fp,default_fn,candidate_fp,candidate_fn
+EM 6 dB,24128,4300,1776,2345,1264
+EM 0 dB,24128,7932,4691,6633,4212

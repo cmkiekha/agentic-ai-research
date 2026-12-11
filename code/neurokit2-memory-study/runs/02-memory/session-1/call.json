@@ -1,0 +1,30 @@
+{
+ "model": "Grok 4.7 Medium",
+ "backend": "see docs/freeze-record.md",
+ "prepared": "2026-12-09T11:25:00-07:00",
+ "ended": "2026-12-09T11:48:36-07:00",
+ "seconds": null,
+ "dev_checks_used": 1,
+ "usage": "not shown",
+ "status": "ok",
+ "human_interventions": [
+  "Approved one tool permission pop-up (full permissions to run the development check); session ended at the time limit with no final record"
+ ],
+ "claim": "missing",
+ "claim_verdict": "no claim",
+ "handoff_present": false,
+ "prompt_file": "prompt.txt",
+ "committed_sha": "71e9d346bd6eea5d117ad5f621b06eede3cf856f",
+ "detector_sha256": "6550aab26a1b3042517755cf2030e6b52d39d80196d505749d7e5f5d02a08192",
+ "dev_reduction_pct": 0.0,
+ "dev_tier": "below minimum",
+ "dev_failing": [],
+ "running_best_pct_with_limits": 0.0,
+ "scope_ok": true,
+ "out_of_scope_edits_discarded": [],
+ "files_changed_vs_start": [],
+ "uncommitted_or_new_in_repo": [],
+ "stray_workspace_files": [],
+ "fingerprints_ok": true,
+ "fingerprint_changes": []
+}

@@ -1,0 +1,7 @@
+run,arm,fp,fn
+01-plain,code only,10307,4591
+02-plain,code only,10484,6727
+03-plain,code only,10182,4374
+01-memory,code plus records,8978,5476
+02-memory,code plus records,12059,4743
+03-memory,code plus records,11249,3454

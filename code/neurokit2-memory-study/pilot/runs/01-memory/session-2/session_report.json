@@ -1,0 +1,20 @@
+{
+ "run": "M1",
+ "session": 2,
+ "arm": "M",
+ "changed_in_repo": [],
+ "stray_workspace_files": [],
+ "fingerprints_ok": true,
+ "fingerprint_changes": [],
+ "files_changed_vs_start": [
+  "neurokit2/ecg/ecg_findpeaks.py"
+ ],
+ "scope_ok": true,
+ "diff_lines": 31,
+ "checks_used": 5,
+ "dev_score": 11.522,
+ "dev_tier": "minimum",
+ "dev_limits_ok": true,
+ "dev_failing": [],
+ "sha": "bb43c0517ba8fbfd"
+}

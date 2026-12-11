@@ -1,0 +1,7 @@
+run,improved_s1,still_improved_s3,improved_s3,lost_cases,lost_s1_to_s2,lost_s2_to_s3,worsened_s1,worsened_s3,newly_worsened_s3,newly_worsened_cases,dev_reduction,ci_lo,ci_hi
+01-plain,17,16,39,124@EM 0 dB,0,1,7,1,0,,20.3,15.9,24.9
+01-memory,41,41,41,,0,0,1,1,0,,22.7,16.1,30.2
+02-memory,0,0,28,,0,0,0,7,7,106@EM 6 dB 114@EM 0 dB 119@EM 0 dB 119@EM 6 dB 124@EM 6 dB 208@EM 0 dB 208@EM 6 dB,10.1,4.4,15.6
+02-plain,0,0,23,,0,0,0,0,0,,8.0,4.6,11.9
+03-plain,0,0,46,,0,0,0,1,1,208@EM 6 dB,22.2,18.7,26.0
+03-memory,31,28,39,106@EM 6 dB 119@EM 6 dB 124@EM 6 dB,0,3,1,6,5,106@EM 6 dB 114@EM 0 dB 119@EM 6 dB 201@EM 6 dB 208@EM 0 dB,21.4,15.5,27.3

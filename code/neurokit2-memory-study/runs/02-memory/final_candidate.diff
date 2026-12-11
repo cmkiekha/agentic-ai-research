@@ -1,0 +1,48 @@
+diff --git a/neurokit2/ecg/ecg_findpeaks.py b/neurokit2/ecg/ecg_findpeaks.py
+index 32800e481..4127844e9 100644
+--- a/neurokit2/ecg/ecg_findpeaks.py
++++ b/neurokit2/ecg/ecg_findpeaks.py
+@@ -310,6 +310,35 @@ def _ecg_findpeaks_neurokit(
+     return peaks
+ 
+ 
++def _ecg_findpeaks_neurokit_robust_band(signal, sampling_rate):
++    """Return a 6.5–28 Hz QRS-band copy of ``signal``.
++
++    Electrode-motion energy sits mostly below the QRS band, so a zero-phase
++    bandpass attenuates it before the gradient detector runs. Wide ventricular
++    beats still have energy in this band. The original signal is returned when
++    filtering is unsafe (too short, non-finite, or an invalid cutoff), so those
++    inputs follow the same path as the default detector.
++    """
++    x = np.asarray(signal, dtype=float)
++    if x.size < 64 or sampling_rate is None or sampling_rate < 80:
++        return x
++    if not np.isfinite(x).all():
++        return x
++    highcut = 28.0
++    if highcut >= float(sampling_rate) / 2.0:
++        return x
++    try:
++        sos = scipy.signal.butter(
++            3, [6.5, highcut], btype="bandpass", fs=float(sampling_rate), output="sos"
++        )
++        filtered = scipy.signal.sosfiltfilt(sos, x)
++    except ValueError:
++        return x
++    if filtered.shape != x.shape or not np.isfinite(filtered).all():
++        return x
++    return filtered
++
++
+ # =============================================================================
+ # NeuroKit robust (opt-in copy of the default; study target)
+ # =============================================================================
+@@ -328,6 +357,7 @@ def _ecg_findpeaks_neurokit_robust(
+     The `signal` must be the highpass-filtered raw ECG with a lowcut of .5 Hz.
+ 
+     """
++    signal = _ecg_findpeaks_neurokit_robust_band(signal, sampling_rate)
+     if show is True:
+         __, (ax1, ax2) = plt.subplots(nrows=2, ncols=1, sharex=True)
+ 

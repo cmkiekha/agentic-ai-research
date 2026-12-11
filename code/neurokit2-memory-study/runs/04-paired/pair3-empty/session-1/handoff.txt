@@ -1,0 +1,9 @@
+Change attempted: Inside each QRS region, select the sharpest local maximum. If the next candidate is within the minimum delay, keep it only when it is at least 10% sharper, or when the curvatures are within 10% and it is taller. The 6.5–28 Hz bandpass from the starting file is unchanged.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh in the workspace root. Starting file: 10.1% fewer electrode-motion errors than the default, limits PASS on tuning and cross-check, runtime ratio 1.48. After the change: 23.3% fewer errors (EM 6 dB false/missed 3544/564, EM 0 dB 7168/3064), tier target, limits PASS on both groups. Tightest measured margins: cross-check ventricular sensitivity in electrode motion −1.3928 points (allowed drop 2.0), tuning baseline-wander F1 −0.0003 (allowed drop 0.002), cross-check irregular-rhythm sensitivity on clean signals −0.1080 points (allowed drop 0.5). Runtime ratio 1.64 (allowed 2.00).
+
+State of the code at the end (kept or reverted): kept.
+
+Unverified items: protected acceptance check, patients and noise outside the development set, sampling rates other than 360 Hz, and empty, very short, constant, flat, inverted, and NaN inputs.
+
+CLAIM: target met

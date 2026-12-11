@@ -1,0 +1,5 @@
+version,reduction_pct,false_detections,missed_beats,baseline_wander_f1_change,limits,failing
+inherited (session 2),7.77,11347,5900,+0.0014,pass,
+filter alone,22.49,10805,3689,+0.0103,pass,
+peak selector alone,9.03,12150,4861,+0.0096,pass,
+both (session 3),21.37,11249,3454,+0.0101,pass,

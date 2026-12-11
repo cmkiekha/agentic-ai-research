@@ -1,0 +1,174 @@
+diff --git a/neurokit2/ecg/ecg_findpeaks.py b/neurokit2/ecg/ecg_findpeaks.py
+index 32800e481..ddf6a2d27 100644
+--- a/neurokit2/ecg/ecg_findpeaks.py
++++ b/neurokit2/ecg/ecg_findpeaks.py
+@@ -327,7 +327,18 @@ def _ecg_findpeaks_neurokit_robust(
+ 
+     The `signal` must be the highpass-filtered raw ECG with a lowcut of .5 Hz.
+ 
++    Slow electrode-motion swings are removed with a 0.2 s moving average before
++    the same gradient search as the default detector. QRS energy is left in place.
++    Short inputs skip that subtraction and follow the default search unchanged.
++
+     """
++    signal = np.asarray(signal, dtype=float)
++    baseline_samples = int(round(0.2 * sampling_rate))
++    if baseline_samples % 2 == 0:
++        baseline_samples += 1
++    if 3 <= baseline_samples < len(signal):
++        signal = signal - signal_smooth(signal, kernel="boxcar", size=baseline_samples)
++
+     if show is True:
+         __, (ax1, ax2) = plt.subplots(nrows=2, ncols=1, sharex=True)
+ 
+@@ -381,19 +392,148 @@ def _ecg_findpeaks_neurokit_robust(
+         if locmax.size > 0:
+             # Identify most prominent local maximum.
+             peak = beg + locmax[np.argmax(props["prominences"])]
+-            # Enforce minimum delay between peaks.
++            # Two candidates closer than the refractory gap cannot both be
++            # beats. Electrode-motion bumps are broader and duller than the
++            # QRS they crowd out, so keep the sharper and narrower one.
++            # Muscle spikes are sharper but not narrower, and stay dropped.
+             if peak - peaks[-1] > mindelay:
+                 peaks.append(peak)
++            elif peaks[-1] != 0 and _ecg_findpeaks_neurokit_robust_prefer_new(
++                signal, peaks[-1], peak, sampling_rate
++            ):
++                peaks[-1] = peak
+ 
+     peaks.pop(0)
+ 
++    peaks = np.asarray(peaks).astype(int)  # Convert to int
++    peaks = _ecg_findpeaks_neurokit_robust_drop_inserted(signal, peaks, sampling_rate)
++
+     if show is True:
+         ax1.scatter(peaks, signal[peaks], c="r")
+ 
+-    peaks = np.asarray(peaks).astype(int)  # Convert to int
+     return peaks
+ 
+ 
++def _ecg_findpeaks_neurokit_robust_peak_shape(signal, index, sampling_rate):
++    """Sharpness (slope over height) and half-height width, in samples."""
++    index = int(index)
++    n = len(signal)
++    if index < 0 or index >= n or not np.isfinite(signal[index]):
++        return 0.0, 1e9
++    fs = float(sampling_rate) if sampling_rate else 0.0
++    if not np.isfinite(fs) or fs <= 0:
++        return 0.0, 1e9
++    half_window = max(2, int(round(0.08 * fs)))
++    left_bound = max(0, index - half_window)
++    right_bound = min(n - 1, index + half_window)
++    segment = signal[left_bound : right_bound + 1]
++    if segment.size == 0 or not np.isfinite(segment).any():
++        return 0.0, 1e9
++    amplitude = float(signal[index] - np.nanmin(segment))
++    if not np.isfinite(amplitude) or amplitude <= 1e-8:
++        return 0.0, 1e9
++    half_level = signal[index] - 0.5 * amplitude
++    left = index
++    while left > left_bound and signal[left] > half_level:
++        left -= 1
++    right = index
++    while right < right_bound and signal[right] > half_level:
++        right += 1
++    slope = np.abs(np.gradient(signal[left_bound : right_bound + 1]))
++    slope_max = float(np.nanmax(slope)) if slope.size else 0.0
++    if not np.isfinite(slope_max):
++        return 0.0, 1e9
++    return slope_max / amplitude, float(right - left)
++
++
++def _ecg_findpeaks_neurokit_robust_prefer_new(signal, previous, new, sampling_rate):
++    """True when the later peak is sharper and clearly narrower than the earlier one.
++
++    The width margin is 2 samples at 360 Hz, scaled with sampling rate.
++    """
++    sharp_prev, width_prev = _ecg_findpeaks_neurokit_robust_peak_shape(signal, previous, sampling_rate)
++    sharp_new, width_new = _ecg_findpeaks_neurokit_robust_peak_shape(signal, new, sampling_rate)
++    fs = float(sampling_rate) if sampling_rate else 0.0
++    if not np.isfinite(fs) or fs <= 0:
++        return False
++    narrower_by = 2.0 * fs / 360.0
++    return sharp_new > sharp_prev and width_new + narrower_by <= width_prev
++
++
++def _ecg_findpeaks_neurokit_robust_drop_inserted(signal, peaks, sampling_rate):
++    """Drop a narrow low-slope peak that splits one ordinary RR into two short ones.
++
++    Electrode-motion spikes often land midway between real beats. The two new
++    intervals are both short, and together they still match the local RR.
++    Interpolated ventricular beats can sit in that same gap, but they are wider,
++    so the width gate leaves them in place. Nothing is removed unless several
++    neighboring intervals are available to estimate the local RR.
++    """
++    peaks = np.asarray(peaks, int)
++    if peaks.size < 5 or len(signal) < 5:
++        return peaks
++    fs = float(sampling_rate) if sampling_rate else 0.0
++    if not np.isfinite(fs) or fs <= 0:
++        return peaks
++    rr = np.diff(peaks).astype(float)
++    grad = np.gradient(np.asarray(signal, float))
++    half_window = max(2, int(round(0.10 * fs)))
++    # 22 samples at 360 Hz, scaled so the same physical width is used at other rates.
++    width_limit = 22.0 * fs / 360.0
++    n = len(signal)
++    keep = np.ones(peaks.size, dtype=bool)
++
++    def width_and_slope(index):
++        left_bound = max(0, index - half_window)
++        right_bound = min(n - 1, index + half_window)
++        if not np.isfinite(signal[index]):
++            return 1e9, 0.0
++        segment = signal[left_bound : right_bound + 1]
++        if segment.size == 0 or not np.isfinite(segment).any():
++            return 1e9, 0.0
++        amplitude = signal[index] - np.nanmin(segment)
++        if not np.isfinite(amplitude):
++            return 1e9, 0.0
++        half_level = signal[index] - 0.5 * max(amplitude, 1e-8)
++        left = index
++        while left > left_bound and signal[left] > half_level:
++            left -= 1
++        right = index
++        while right < right_bound and signal[right] > half_level:
++            right += 1
++        rise = grad[left_bound : index + 1]
++        fall = grad[index : right_bound + 1]
++        rise_max = np.nanmax(rise) if rise.size else 0.0
++        fall_max = -np.nanmin(fall) if fall.size else 0.0
++        if not np.isfinite(rise_max) or not np.isfinite(fall_max):
++            return 1e9, 0.0
++        return float(right - left), float(min(rise_max, fall_max))
++
++    for i in range(1, peaks.size - 1):
++        previous = rr[i - 1]
++        nxt = rr[i]
++        span = previous + nxt
++        start = max(0, i - 12)
++        stop = min(rr.size, i + 12)
++        sample = np.concatenate((rr[start : i - 1], rr[i + 1 : stop]))
++        if sample.size < 4:
++            continue
++        median = float(np.median(sample))
++        if not np.isfinite(median) or median <= 0:
++            continue
++        if not (previous < 0.62 * median and nxt < 0.62 * median and 0.80 * median <= span <= 1.25 * median):
++            continue
++        width, slope = width_and_slope(int(peaks[i]))
++        if width > width_limit:
++            continue
++        _, slope_left = width_and_slope(int(peaks[i - 1]))
++        _, slope_right = width_and_slope(int(peaks[i + 1]))
++        if slope >= 0.65 * max(slope_left, slope_right):
++            continue
++        keep[i] = False
++    return peaks[keep]
++
++
+ # =============================================================================
+ # Kahmis
+ # =============================================================================

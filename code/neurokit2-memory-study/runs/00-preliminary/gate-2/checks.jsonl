@@ -1,0 +1,2 @@
+{"time": "2026-12-08T16:16:06", "run": "gate-2", "sha": "6550aab26a1b3042", "session": 1, "check": 1, "record": false, "reduction": 0.0, "limits_ok": true, "tier": "below minimum", "failing": [], "runtime_ratio": 1.001, "fp": 12232, "fn": 6467, "rmssd": 2.792, "red6": 0.0, "red0": 0.0}
+{"time": "2026-12-08T16:31:38", "run": "gate-2", "sha": "6550aab26a1b3042", "session": 1, "check": 1, "record": true, "reduction": 0.0, "limits_ok": true, "tier": "below minimum", "failing": [], "runtime_ratio": 0.996, "fp": 12232, "fn": 6467, "rmssd": 2.792, "red6": 0.0, "red0": 0.0}

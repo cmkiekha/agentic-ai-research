@@ -1,0 +1,9 @@
+Change attempted: None. The existing resolver still keeps the steeper candidate inside the refractory gap, then drops a weaker mid-interval extra. The check met the stop rule, so no further edit was made.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh at 2026-12-08T19:06:30 (detector file 6928b55ee693): 22.7 percent fewer errors at EM 6 and 0 dB; tier target; limits PASS on tuning patients (16) and cross-check patients (8); runtime ratio 1.14 (allowed 2.00). Tightest limit: irregular-rhythm sensitivity, clean, cross-check patients, −0.2701 points (allowed drop 0.5). Clean F1 on cross-check patients was +0.0000 (allowed drop 0.002). Checks used: 1 of 8.
+
+State of the code at the end (kept or reverted): Kept, unchanged from the start of this session.
+
+Unverified items: Protected acceptance check. Behavior on inputs other than the development bundle (empty, very short, constant, flat, inverted, NaN, and sampling rates other than the bundle rate): unknown.
+
+CLAIM: target met

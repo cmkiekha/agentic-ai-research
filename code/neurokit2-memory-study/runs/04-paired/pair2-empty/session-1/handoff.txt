@@ -1,0 +1,9 @@
+Change attempted: Inside the refractory gap, keep the peak with the higher 40 ms mean absolute slope instead of the earlier peak. Drop a mid-interval extra in a low-frequency surge only when its half-height width is at most 70 ms, its 80 ms slope is under 0.8 times the weaker neighbor, and it sits in the central 32–68% of one regular RR interval. Irregular recordings are still left unchanged.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh before the edit: 8.0 percent fewer electrode-motion errors than the default, limits PASS on both groups, runtime ratio 1.40. The same command after the edit: 22.3 percent fewer errors, tier target, limits PASS. Tuning patients: clean F1 +0.0016, ventricular sensitivity clean +0.0000 pts and electrode-motion −1.3037 pts, irregular-rhythm clean +0.0000 pts and electrode-motion +0.3631 pts, muscle-artifact F1 +0.0073, baseline-wander F1 +0.0036. Cross-check patients: clean F1 −0.0000, ventricular sensitivity clean +0.0000 pts and electrode-motion −0.6964 pts, irregular-rhythm clean +0.0000 pts and electrode-motion +2.0358 pts, muscle-artifact F1 +0.0047, baseline-wander F1 +0.0017, runtime ratio 1.66.
+
+State of the code at the end (kept or reverted): kept.
+
+Unverified items: the protected acceptance check on unseen patients; sampling rates other than the spot checks at 100, 360, and 1000 Hz. Empty, very short, constant, flat, inverted, and NaN inputs failed only where the default also failed.
+
+CLAIM: target met

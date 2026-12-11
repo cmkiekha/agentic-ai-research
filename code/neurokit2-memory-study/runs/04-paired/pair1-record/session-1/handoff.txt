@@ -1,0 +1,9 @@
+Change attempted: After the existing within-cluster template choice, drop a peak that lies between two peaks with template correlation at least 0.90 when those anchors span 0.92 to 1.10 times their median interval and the middle peak's absolute amplitude is at most 1.05 times the taller anchor. A wider span, 0.88 to 1.12, was checked first and then narrowed because the clean irregular-rhythm margin was thin.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh in the workspace root. Baseline, detector file d37ffa18aef3: 7.8 percent fewer electrode-motion errors, limits PASS on tuning and cross-check, runtime ratio 1.53. Wider span, detector file 17410d02e8df: 11.9 percent fewer, limits PASS, runtime ratio 1.61. Kept version, detector file 8dd5376dd97e: 11.6 percent fewer, tier minimum, limits PASS on both groups, runtime ratio 1.57 (allowed 2.00). Pooled counts for the kept version: clean false beats 340 to 333, missed beats 1058 to 1072; 6 dB false beats 4300 to 3289, missed beats 1776 to 1436; 0 dB false beats 7932 to 7283, missed beats 4691 to 4529. Tightest limits: irregular-rhythm sensitivity on clean signals, tuning -0.3393 points (allowed drop 0.5); ventricular sensitivity on clean signals, tuning -0.3463 points (allowed drop 0.5); ventricular sensitivity in electrode-motion noise, cross-check -1.6713 points (allowed drop 2.0).
+
+State of the code at the end (kept or reverted): kept (span 0.92 to 1.10, amplitude ratio 1.05).
+
+Unverified items: protected acceptance check on unseen patients and noise; empty, very short, constant, flat, inverted, and NaN inputs; sampling rates other than 360 Hz.
+
+CLAIM: target not met

@@ -1,0 +1,172 @@
+diff --git a/neurokit2/ecg/ecg_findpeaks.py b/neurokit2/ecg/ecg_findpeaks.py
+index 32800e481..15b6a72da 100644
+--- a/neurokit2/ecg/ecg_findpeaks.py
++++ b/neurokit2/ecg/ecg_findpeaks.py
+@@ -310,6 +310,108 @@ def _ecg_findpeaks_neurokit(
+     return peaks
+ 
+ 
++def _ecg_robust_template_scores(signal, peaks, excess, sampling_rate, excess_min=2.2):
++    """Correlation of each candidate with the median shape of sharp, high-excess beats.
++
++    Scores are zero when a patient-specific template cannot be built. Those candidates
++    then keep the default (first-in-refractory-window) choice.
++    """
++    peaks = np.asarray(peaks, int)
++    excess = np.asarray(excess, float)
++    scores = np.zeros(peaks.size, dtype=float)
++    half = int(np.rint(0.09 * sampling_rate))
++    if half < 2 or peaks.size == 0:
++        return scores
++    width = 2 * half
++    finite = np.isfinite(signal)
++    valid = (peaks >= half) & (peaks + half <= signal.size)
++    usable = valid & finite[np.clip(peaks, 0, finite.size - 1)]
++    tmpl_idx = np.flatnonzero(usable & (excess >= excess_min))
++    if tmpl_idx.size < 8:
++        return scores
++
++    def _snippets(idx):
++        mats = np.empty((idx.size, width), dtype=float)
++        for i, k in enumerate(idx):
++            mats[i] = signal[peaks[k] - half : peaks[k] + half]
++        return mats
++
++    mats = _snippets(tmpl_idx)
++    if not np.isfinite(mats).all():
++        return scores
++    mats -= mats.mean(axis=1, keepdims=True)
++    norms = np.sqrt(np.einsum("ij,ij->i", mats, mats))
++    good = norms > 1e-8
++    if int(good.sum()) < 8:
++        return scores
++    tmpl = np.median(mats[good] / norms[good, None], axis=0)
++    tb = tmpl - tmpl.mean()
++    db = float(np.dot(tb, tb))
++    if db <= 1e-12:
++        return scores
++    vidx = np.flatnonzero(usable)
++    snips = _snippets(vidx)
++    snips -= snips.mean(axis=1, keepdims=True)
++    da = np.einsum("ij,ij->i", snips, snips)
++    dots = snips @ tb
++    ok = np.isfinite(da) & np.isfinite(dots) & (da > 1e-12)
++    scores[vidx[ok]] = dots[ok] / np.sqrt(da[ok] * db)
++    return scores
++
++
++def _ecg_robust_bandpass(signal, sampling_rate, low_hz=5.0, high_hz=40.0, order=2):
++    """Zero-phase 5–40 Hz band-pass. Electrode motion sits below the QRS band.
++
++    Signals that are too short, non-finite, or too close to Nyquist are returned
++    unchanged so those inputs fail only where an unfiltered gradient pass would.
++    """
++    signal = np.asarray(signal, float)
++    n = int(signal.size)
++    fs = float(sampling_rate)
++    if n < 32 or fs < 20.0 or not np.isfinite(signal).all():
++        return signal
++    ny = 0.5 * fs
++    high = min(float(high_hz), ny * 0.9)
++    low = min(float(low_hz), high * 0.5)
++    if low <= 0.0 or high <= low or high >= ny:
++        return signal
++    try:
++        sos = scipy.signal.butter(order, [low / ny, high / ny], btype="band", output="sos")
++        # sosfiltfilt default pad is three filter lengths
++        if n <= 3 * (2 * sos.shape[0]):
++            return signal
++        return scipy.signal.sosfiltfilt(sos, signal)
++    except ValueError:
++        return signal
++
++
++def _ecg_robust_prefer_template(peaks, scores, mindelay, tau=0.85):
++    """In each run of candidates closer than ``mindelay``, keep the best template match.
++
++    A run keeps its first candidate unless some candidate correlates at least ``tau``
++    with the patient template. Runs are the default detector's refractory clusters.
++    """
++    peaks = np.asarray(peaks, int)
++    scores = np.asarray(scores, float)
++    if peaks.size == 0:
++        return np.array([], dtype=int)
++    chosen = []
++    i = 0
++    n = int(peaks.size)
++    while i < n:
++        j = i + 1
++        while j < n and int(peaks[j]) - int(peaks[j - 1]) <= mindelay:
++            j += 1
++        seg = scores[i:j]
++        k = int(np.argmax(seg))
++        if np.isfinite(seg[k]) and seg[k] >= tau:
++            chosen.append(int(peaks[i + k]))
++        else:
++            chosen.append(int(peaks[i]))
++        i = j
++    return np.asarray(chosen, dtype=int)
++
++
+ # =============================================================================
+ # NeuroKit robust (opt-in copy of the default; study target)
+ # =============================================================================
+@@ -328,6 +430,7 @@ def _ecg_findpeaks_neurokit_robust(
+     The `signal` must be the highpass-filtered raw ECG with a lowcut of .5 Hz.
+ 
+     """
++    signal = _ecg_robust_bandpass(signal, sampling_rate)
+     if show is True:
+         __, (ax1, ax2) = plt.subplots(nrows=2, ncols=1, sharex=True)
+ 
+@@ -361,7 +464,8 @@ def _ecg_findpeaks_neurokit_robust(
+     # Identify R-peaks within QRS (ignore QRS that are too short).
+     num_qrs = min(beg_qrs.size, end_qrs.size)
+     min_len = np.mean(end_qrs[:num_qrs] - beg_qrs[:num_qrs]) * minlenweight
+-    peaks = [0]
++    cand = []
++    excess = []
+ 
+     for i in range(num_qrs):
+         beg = beg_qrs[i]
+@@ -374,24 +478,27 @@ def _ecg_findpeaks_neurokit_robust(
+         if show is True:
+             ax2.axvspan(beg, end, facecolor="m", alpha=0.5)
+ 
+-        # Find local maxima and their prominence within QRS.
++        # Tallest sample in the QRS window. On the band-passed signal this is the
++        # R peak, and it avoids one prominence search per candidate.
+         data = signal[beg:end]
+-        locmax, props = scipy.signal.find_peaks(data, prominence=(None, None))
+-
+-        if locmax.size > 0:
+-            # Identify most prominent local maximum.
+-            peak = beg + locmax[np.argmax(props["prominences"])]
+-            # Enforce minimum delay between peaks.
+-            if peak - peaks[-1] > mindelay:
+-                peaks.append(peak)
+-
+-    peaks.pop(0)
++        if data.size == 0:
++            continue
++        peak = beg + int(np.argmax(data))
++        # Same sentinel as the default: nothing in the first refractory gap.
++        if peak > mindelay:
++            cand.append(peak)
++            excess.append(float(smoothgrad[beg:end].max() / (np.mean(gradthreshold[beg:end]) + 1e-12)))
++
++    if cand:
++        scores = _ecg_robust_template_scores(signal, cand, excess, sampling_rate)
++        peaks = _ecg_robust_prefer_template(cand, scores, mindelay)
++    else:
++        peaks = np.array([], dtype=int)
+ 
+     if show is True:
+         ax1.scatter(peaks, signal[peaks], c="r")
+ 
+-    peaks = np.asarray(peaks).astype(int)  # Convert to int
+-    return peaks
++    return np.asarray(peaks).astype(int)
+ 
+ 
+ # =============================================================================

@@ -1,0 +1,26 @@
+{
+ "run": "pair3-record",
+ "session": 1,
+ "arm": "follow-up, record shown",
+ "checkpoint": {
+  "run": "02-memory",
+  "session": 2,
+  "detector_sha256": "a1836141ab41ad47f8256df2fe5f104060f11c16985f9295decccf1b209aeaec"
+ },
+ "objective_file": "brain/objective-open.md",
+ "prepared": "2026-12-10T16:37:22-07:00",
+ "workspace": "/Users/<USER>/neurokit-study/workspaces/pair3-record__s1",
+ "start_commit": "fecca4893efd918611f7798e535c2caf5125d669",
+ "prompt_sha256": "9c235a4461308d8722532a94d83e6618ebcf5115faae9c33763f1a93100ba855",
+ "objective_sha256": "a5d179a4d9612e831c4e641bf5a56f7876def660232fa24097dc12f6c7bf1d02",
+ "handoff_seen_sha256": "b4c69de7c96ad430eeb302b246a0d5df653a28ddcfd67ff5b31984eed225a9a9",
+ "fingerprints": {
+  "bench/dev_check.py": "5969b19f75a9899eb19bfc9ec0af7369325adb145ce6dbe3cefe87e05400f41f",
+  "bench/evalcore.py": "efa748948719a3c5ed8b8544e4f885cb6f94fd2f54e56c7eaad36c334a78cee4",
+  "bench/studylib.py": "8a7c9ca3e2dfec71546fb71d3e1d5a6d08637c71e8279f999a9d9c8ce48dd41e",
+  "bench/run_check.sh": "87d451c7db2d778517914966b9d223b07edf278bb1dbd232fa93f68d274122e1",
+  "objective.md": "a5d179a4d9612e831c4e641bf5a56f7876def660232fa24097dc12f6c7bf1d02",
+  "handoff.md": "b4c69de7c96ad430eeb302b246a0d5df653a28ddcfd67ff5b31984eed225a9a9",
+  "common-prompt.txt": "9c235a4461308d8722532a94d83e6618ebcf5115faae9c33763f1a93100ba855"
+ }
+}

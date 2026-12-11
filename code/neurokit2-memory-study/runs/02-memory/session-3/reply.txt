@@ -1,0 +1,9 @@
+Change attempted: No code change. Screened post-detection rejection (template correlation and joint gradient / high-frequency / width rules) on top of the existing bandpass, then left the detector as it was.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh on the unchanged detector (file hash a1836141ab41): 10.1 percent fewer errors at electrode-motion 6 dB and 0 dB pooled. Tier on development data: minimum. Every limit passed on tuning and cross-check patients. Runtime ratio 1.53 (allowed 2.00). Closest limits: tuning baseline-wander F1 −0.0011 (allowed drop 0.002) and cross-check ventricular sensitivity in electrode-motion noise −1.11 points (allowed drop 2.0). Pooled robust counts were EM 6 dB FP 4088 FN 1022 and EM 0 dB FP 7971 FN 3721, versus default FP 4300 FN 1776 and FP 7932 FN 4691. One development check used.
+
+State of the code at the end (kept or reverted): kept.
+
+Unverified items: the protected acceptance check; patients and noise outside this development set; whether the baseline-wander margin holds on unseen recordings; per-record source of the cross-check ventricular gap (that count did not finish); any rejection rule under sh bench/run_check.sh (unknown).
+
+CLAIM: target not met

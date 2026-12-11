@@ -1,0 +1,2 @@
+{"time": "2026-12-10T16:39:51", "run": "pair3-record", "sha": "a1836141ab41ad47", "session": 1, "check": 1, "record": false, "reduction": 10.145, "limits_ok": true, "tier": "minimum", "failing": [], "runtime_ratio": 1.507, "fp": 12059, "fn": 4743, "rmssd": 2.42, "red6": 15.9, "red0": 7.38}
+{"time": "2026-12-10T16:50:18", "run": "pair3-record", "sha": "a1836141ab41ad47", "session": 1, "check": 1, "record": true, "reduction": 10.145, "limits_ok": true, "tier": "minimum", "failing": [], "runtime_ratio": 1.569, "fp": 12059, "fn": 4743, "rmssd": 2.42, "red6": 15.9, "red0": 7.38}

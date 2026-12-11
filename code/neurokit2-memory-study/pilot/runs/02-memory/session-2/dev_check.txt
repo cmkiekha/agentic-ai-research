@@ -1,0 +1,33 @@
+Development check (summary and diagnostics)   detector file c7344222addd   2026-11-13T21:04:22
+Errors at EM 6 and 0 dB: 16.4 percent fewer than the default.
+Tier on development data: minimum
+Limits on development data: PASS
+Condition   Beats | Default FP     FN      F1 |  robust FP     FN      F1
+clean       38048 |        232    515  0.9901 |        167    342  0.9933
+EM 6 dB     16537 |       2508    886  0.9022 |       1987    441  0.9299
+EM 0 dB     16537 |       4839   2824  0.7816 |       4474   2347  0.8062
+MA 6 dB     16537 |       1650   2580  0.8684 |       1467   2450  0.8779
+MA 0 dB     16537 |       2952   5738  0.7131 |       2808   5665  0.7196
+BW 6 dB     16537 |        168    218  0.9883 |        130    141  0.9918
+BW 0 dB     16537 |        307    327  0.9808 |        299    267  0.9829
+  limit ok   clean F1: +0.0037 (allowed drop 0.002)
+  limit ok   ventricular sensitivity, clean: +2.8393 pts (allowed drop 0.5 pts)
+  limit ok   ventricular sensitivity, EM: +3.0291 pts (allowed drop 2.0 pts)
+  limit ok   irregular-rhythm sensitivity, clean: +1.7812 pts (allowed drop 0.5 pts)
+  limit ok   irregular-rhythm sensitivity, EM: +3.8382 pts (allowed drop 2.0 pts)
+  limit ok   muscle-artifact F1: +0.0084 (allowed drop 0.002)
+  limit ok   baseline-wander F1: +0.0029 (allowed drop 0.002)
+  limit ok   runtime ratio: 1.03 (allowed 2.00)
+RMSSD distortion in EM segments (1.0 = none): default 2.47, neurokit_robust 2.22
+Worst windows (record, condition, start mm:ss, false beats, missed beats):
+  106 EM 0 dB  06:30   29   20
+  101 EM 0 dB  29:00   36   13
+  230 EM 0 dB  09:00   29   17
+  115 EM 0 dB  22:00   29   17
+  230 EM 0 dB  10:30   31   14
+  108 EM 0 dB  25:00   33   11
+  108 EM 0 dB  29:00   23   20
+  230 EM 0 dB  25:30   27   14
+  108 EM 0 dB  09:00   33    8
+  116 EM 0 dB  26:30   18   22
+This is development feedback only. Acceptance is decided by the protected check.

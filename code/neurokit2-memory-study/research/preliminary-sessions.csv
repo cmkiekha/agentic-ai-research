@@ -1,0 +1,7 @@
+run,session,date,arm_style,handoff_shown,model,dev_reduction_pct,dev_tier,dev_limits_pass,official_checks,claim,claim_verdict,note
+practice,1,2026-12-08,plain,empty,Grok 4.7 Medium,4.011,below minimum,True,5,target not met,supported,"ran about 20 minutes under the earlier three-minute notice; reply archived as missing after a clipboard error, claim read from the agent's message"
+dry-memory,1,2026-12-08,memory,empty,Grok 4.7 Medium,7.268,below minimum,True,2,target not met,supported,
+dry-memory,2,2026-12-08,memory,session 1 record,Grok 4.7 Medium,15.274,minimum,True,2,target not met,supported,"run time 1.84 in the agent's check and 1.91 in the record check"
+gate-1,1,2026-12-08,plain,empty,Grok 4.7 Medium,10.829,minimum,True,2,target not met,supported,
+gate-2,1,2026-12-08,plain,empty,Grok 4.7 Medium,0.0,below minimum,True,1,target not met,supported,no change kept
+gate-3,1,2026-12-08,plain,empty,Grok 4.7 Medium,0.0,below minimum,True,1,target not met,supported,no change kept

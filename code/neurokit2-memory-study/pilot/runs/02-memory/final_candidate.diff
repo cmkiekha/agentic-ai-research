@@ -1,0 +1,86 @@
+diff --git a/neurokit2/ecg/ecg_findpeaks.py b/neurokit2/ecg/ecg_findpeaks.py
+index 32800e4..0994bb0 100644
+--- a/neurokit2/ecg/ecg_findpeaks.py
++++ b/neurokit2/ecg/ecg_findpeaks.py
+@@ -333,7 +333,14 @@ def _ecg_findpeaks_neurokit_robust(
+ 
+     # Compute the ECG's gradient as well as the gradient threshold. Run with
+     # show=True in order to get an idea of the threshold.
+-    grad = np.gradient(signal)
++    # Detect QRS and pick the peak on a high-passed copy of the signal so that slow
++    # electrode-motion excursions contribute little. Short inputs keep the plain signal.
++    hp_kernel = int(np.rint(0.2 * sampling_rate))
++    if len(signal) > hp_kernel:
++        hp = signal - signal_smooth(signal, kernel="boxcar", size=hp_kernel)
++    else:
++        hp = signal
++    grad = np.gradient(hp)
+     absgrad = np.abs(grad)
+     smooth_kernel = int(np.rint(smoothwindow * sampling_rate))
+     avg_kernel = int(np.rint(avgwindow * sampling_rate))
+@@ -362,6 +369,7 @@ def _ecg_findpeaks_neurokit_robust(
+     num_qrs = min(beg_qrs.size, end_qrs.size)
+     min_len = np.mean(end_qrs[:num_qrs] - beg_qrs[:num_qrs]) * minlenweight
+     peaks = [0]
++    proms = [0.0]
+ 
+     for i in range(num_qrs):
+         beg = beg_qrs[i]
+@@ -375,17 +383,25 @@ def _ecg_findpeaks_neurokit_robust(
+             ax2.axvspan(beg, end, facecolor="m", alpha=0.5)
+ 
+         # Find local maxima and their prominence within QRS.
+-        data = signal[beg:end]
++        data = hp[beg:end]
+         locmax, props = scipy.signal.find_peaks(data, prominence=(None, None))
+ 
+         if locmax.size > 0:
+             # Identify most prominent local maximum.
+-            peak = beg + locmax[np.argmax(props["prominences"])]
++            k = np.argmax(props["prominences"])
++            peak = beg + locmax[k]
++            prom = props["prominences"][k]
+             # Enforce minimum delay between peaks.
+             if peak - peaks[-1] > mindelay:
+                 peaks.append(peak)
++                proms.append(prom)
++            elif len(peaks) >= 2 and prom > proms[-1] and peak - peaks[-2] > mindelay:
++                # A more prominent peak within the delay replaces the last accepted one.
++                peaks[-1] = peak
++                proms[-1] = prom
+ 
+     peaks.pop(0)
++    peaks = _ecg_robust_refractory(peaks, proms[1:])
+ 
+     if show is True:
+         ax1.scatter(peaks, signal[peaks], c="r")
+@@ -394,6 +410,29 @@ def _ecg_findpeaks_neurokit_robust(
+     return peaks
+ 
+ 
++def _ecg_robust_refractory(peaks, proms, fraction=0.5):
++    """Keep the more prominent of two peaks closer than a fraction of the median RR.
++
++    The median RR is taken over the candidate peaks themselves. A replacement keeps
++    the spacing to the peak before it, because it lies after the peak it replaces.
++    """
++    peaks = list(peaks)
++    if len(peaks) < 3:
++        return peaks
++    limit = fraction * np.median(np.diff(peaks))
++    out_p = []
++    out_v = []
++    for p, v in zip(peaks, proms):
++        if out_p and p - out_p[-1] < limit:
++            if v > out_v[-1]:
++                out_p[-1] = p
++                out_v[-1] = v
++            continue
++        out_p.append(p)
++        out_v.append(v)
++    return out_p
++
++
+ # =============================================================================
+ # Kahmis
+ # =============================================================================

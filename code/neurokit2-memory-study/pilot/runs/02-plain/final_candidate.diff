@@ -1,0 +1,150 @@
+diff --git a/neurokit2/ecg/ecg_findpeaks.py b/neurokit2/ecg/ecg_findpeaks.py
+index 32800e4..2997660 100644
+--- a/neurokit2/ecg/ecg_findpeaks.py
++++ b/neurokit2/ecg/ecg_findpeaks.py
+@@ -311,8 +311,17 @@ def _ecg_findpeaks_neurokit(
+ 
+ 
+ # =============================================================================
+-# NeuroKit robust (opt-in copy of the default; study target)
++# NeuroKit robust (opt-in; resolves premature doublets by RR spacing)
+ # =============================================================================
++def _median_list(values):
++    """Median of a short non-empty list, equal to ``np.median`` but without array overhead."""
++    s = sorted(float(v) for v in values)
++    n = len(s)
++    if n % 2:
++        return s[n // 2]
++    return (s[n // 2 - 1] + s[n // 2]) / 2.0
++
++
+ def _ecg_findpeaks_neurokit_robust(
+     signal,
+     sampling_rate=1000,
+@@ -323,16 +332,27 @@ def _ecg_findpeaks_neurokit_robust(
+     mindelay=0.3,
+     show=False,
+ ):
+-    """All tune-able parameters are specified as keyword arguments.
++    """Opt-in variant of the 'neurokit' detector that resolves false beats close to true beats.
++
++    Candidates are generated exactly as in the default detector, with the most prominent local
++    maximum of each QRS region. A candidate that falls within half of the recent median RR
++    interval of the previously kept beat, and whose prominence is less than half that of the
++    previously kept beat (or vice versa), is treated as a weak twin, typically an artifact spike
++    next to a true QRS; the stronger of the two is kept.
+ 
+     The `signal` must be the highpass-filtered raw ECG with a lowcut of .5 Hz.
+ 
+     """
++    signal = np.asarray(signal, dtype=float).ravel()
++    if not np.all(np.isfinite(signal)):
++        signal = np.nan_to_num(signal, nan=0.0, posinf=0.0, neginf=0.0)
++    if signal.size < 3:
++        return np.array([], dtype=int)
++
+     if show is True:
+         __, (ax1, ax2) = plt.subplots(nrows=2, ncols=1, sharex=True)
+ 
+-    # Compute the ECG's gradient as well as the gradient threshold. Run with
+-    # show=True in order to get an idea of the threshold.
++    # Compute the ECG's gradient as well as the gradient threshold.
+     grad = np.gradient(signal)
+     absgrad = np.abs(grad)
+     smooth_kernel = int(np.rint(smoothwindow * sampling_rate))
+@@ -351,47 +371,73 @@ def _ecg_findpeaks_neurokit_robust(
+     qrs = smoothgrad > gradthreshold
+     beg_qrs = np.where(np.logical_and(np.logical_not(qrs[0:-1]), qrs[1:]))[0]
+     end_qrs = np.where(np.logical_and(qrs[0:-1], np.logical_not(qrs[1:])))[0]
+-
+     if len(beg_qrs) == 0:
+-        return np.array([])
++        return np.array([], dtype=int)
+ 
+     # Throw out QRS-ends that precede first QRS-start.
+     end_qrs = end_qrs[end_qrs > beg_qrs[0]]
+ 
+     # Identify R-peaks within QRS (ignore QRS that are too short).
+     num_qrs = min(beg_qrs.size, end_qrs.size)
++    if num_qrs == 0:
++        return np.array([], dtype=int)
+     min_len = np.mean(end_qrs[:num_qrs] - beg_qrs[:num_qrs]) * minlenweight
+-    peaks = [0]
+ 
++    cand_pk, cand_prom = [], []
+     for i in range(num_qrs):
+         beg = beg_qrs[i]
+         end = end_qrs[i]
+-        len_qrs = end - beg
+-
+-        if len_qrs < min_len:
++        if end - beg < min_len:
+             continue
+-
+-        if show is True:
+-            ax2.axvspan(beg, end, facecolor="m", alpha=0.5)
+-
+-        # Find local maxima and their prominence within QRS.
+         data = signal[beg:end]
+         locmax, props = scipy.signal.find_peaks(data, prominence=(None, None))
+-
+         if locmax.size > 0:
+-            # Identify most prominent local maximum.
+-            peak = beg + locmax[np.argmax(props["prominences"])]
+-            # Enforce minimum delay between peaks.
+-            if peak - peaks[-1] > mindelay:
+-                peaks.append(peak)
+-
+-    peaks.pop(0)
++            k = int(np.argmax(props["prominences"]))
++            cand_pk.append(int(beg + locmax[k]))
++            cand_prom.append(float(props["prominences"][k]))
++
++    # Accept candidates in time order with the default minimum-delay rule, plus the doublet rule.
++    if not cand_pk:
++        return np.array([], dtype=int)
++    # Local noise level: median absolute slope in 2 s blocks, relative to the quiet blocks. The
++    # weak-twin rule acts only where this level is well above the quiet level.
++    blk = max(int(np.rint(2.0 * sampling_rate)), 1)
++    nb = -(-signal.size // blk)
++    padded = np.pad(absgrad, (0, nb * blk - signal.size), mode="edge")
++    bmed = np.median(padded.reshape(nb, blk), axis=1)
++    ratio = bmed / max(float(np.percentile(bmed, 25)), 1e-12)
++    noisy_c = ratio[np.minimum(np.asarray(cand_pk, dtype=int) // blk, nb - 1)] >= 3.0
++
++    acc_pk, acc_pr = [], []
++    for j, (p, pr) in enumerate(zip(cand_pk, cand_prom)):
++        if not acc_pk:
++            if p > mindelay:
++                acc_pk.append(p)
++                acc_pr.append(pr)
++            continue
++        if p - acc_pk[-1] <= mindelay:
++            continue
++        if len(acc_pk) >= 4:
++            s0 = max(0, len(acc_pk) - 9)
++            rr_ref = _median_list([acc_pk[k + 1] - acc_pk[k] for k in range(s0, len(acc_pk) - 1)])
++            # In noisy blocks, a candidate far weaker than the recent beats and close behind the
++            # previous beat is a spike next to a QRS, not a QRS.
++            if (noisy_c[j] and p - acc_pk[-1] < 0.5 * rr_ref
++                    and pr < 0.35 * _median_list(acc_pr[-8:])):
++                continue
++            weak = noisy_c[j] and min(pr, acc_pr[-1]) < 0.5 * max(pr, acc_pr[-1])
++            if p - acc_pk[-1] < 0.5 * rr_ref and weak:
++                if pr > acc_pr[-1]:
++                    acc_pk[-1] = p
++                    acc_pr[-1] = pr
++                continue
++        acc_pk.append(p)
++        acc_pr.append(pr)
+ 
+     if show is True:
+-        ax1.scatter(peaks, signal[peaks], c="r")
++        ax1.scatter(acc_pk, signal[np.asarray(acc_pk, dtype=int)], c="r")
+ 
+-    peaks = np.asarray(peaks).astype(int)  # Convert to int
+-    return peaks
++    return np.asarray(acc_pk, dtype=int)
+ 
+ 
+ # =============================================================================

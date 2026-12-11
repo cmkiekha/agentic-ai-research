@@ -1,0 +1,9 @@
+Change attempted: Inside _ecg_findpeaks_neurokit_robust, if two QRS candidates fall within the 300 ms refractory period, keep the one with the larger 8–20 Hz amplitude instead of the earlier one. Helpers _robust_qrs_band and _robust_band_score support that comparison. The success bar for this check was fewer electrode-motion errors than the default with every limit still passing on both groups.
+
+Development evidence, including the command and measured values: sh bench/run_check.sh was run twice. Before the edit, errors at EM 6 and 0 dB were 0.0 percent fewer than the default, every limit passed, and the runtime ratio was 1.02. After the edit (detector file 84dfa4c48deb), errors were 10.8 percent fewer (tier: minimum). False and missed beats went from 4300/1776 to 3651/1203 at EM 6 dB and from 7932/4691 to 7471/4349 at EM 0 dB. Both groups passed, including clean F1 +0.0049 (tuning) and +0.0000 (cross-check), ventricular sensitivity in EM −0.9586 and −1.1142 points, and runtime ratio 1.57.
+
+State of the code at the end (kept or reverted): kept.
+
+Unverified items: The protected acceptance check on unseen patients is unknown. A second idea, dropping a weaker periodic phase, was not implemented and was not run through sh bench/run_check.sh.
+
+CLAIM: target not met

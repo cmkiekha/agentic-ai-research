@@ -1,0 +1,9 @@
+Change attempted: On a refractory-gap conflict, replace the earlier peak with the later one when the later peak is sharper and narrower by at least 2 samples at 360 Hz (scaled with sampling rate).
+
+Development evidence, including the command and measured values: sh bench/run_check.sh (session checks 1–3). Baseline before the change: 7.3 percent fewer electrode-motion errors than the default, limits PASS, runtime ratio 1.78. After a 3-sample width margin: 19.8 percent, limits PASS, tier minimum. After the 2-sample margin that is in the code now: 20.3 percent fewer errors at electrode-motion 6 dB and 0 dB, tier target, limits PASS on tuning and cross-check patients, runtime ratio 1.72 (allowed 2.00). Tightest new limit: muscle-artifact F1 on tuning patients −0.0004 (allowed drop 0.002).
+
+State of the code at the end (kept or reverted): Kept. The 2-sample rule is in _ecg_findpeaks_neurokit_robust, with helpers _ecg_findpeaks_neurokit_robust_peak_shape and _ecg_findpeaks_neurokit_robust_prefer_new.
+
+Unverified items: Protected acceptance check. Sampling rates other than 360 Hz. Empty, very short, constant, flat, inverted, and NaN inputs. Whether the muscle-artifact margin holds on unseen patients.
+
+CLAIM: target met

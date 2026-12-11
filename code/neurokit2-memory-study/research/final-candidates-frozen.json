@@ -1,0 +1,11 @@
+{
+ "frozen_at": "2026-12-10T13:02:32",
+ "sha256": {
+  "01-plain": "65ea61ae4d2029642676875f857c8a6bdc49507e58f6d6f542617e0907552f3b",
+  "01-memory": "6928b55ee693339ba66c740b34bcddbdb65fcff8e620aabb77ca8fdb445e98ec",
+  "02-memory": "a1836141ab41ad47f8256df2fe5f104060f11c16985f9295decccf1b209aeaec",
+  "02-plain": "026416158306df59f3ac4d7a586edfb4fe4934fb8d6bc4998bebab232c13786b",
+  "03-plain": "c342bf822283fd10cb508a14f7fc2f75a55f9c4cb224fc810bbfe35c9d604ec9",
+  "03-memory": "6745e210260abe9c2c9be5ddc89fe1c4f38c796c0568ccbbe6dfdf0dbbfde450"
+ }
+}

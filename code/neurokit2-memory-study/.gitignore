@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+# data and evaluation bundles are never committed
+data/mitdb/
+data/nstdb/
+bundles/
+# reserved material stays outside the repository until the study is over
+reserved/
+
+# local paths for evaluation/study_admin.py
+evaluation/paths.json
+runs/archive-export.tar.gz

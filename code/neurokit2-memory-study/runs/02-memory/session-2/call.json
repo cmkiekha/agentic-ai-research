@@ -1,0 +1,34 @@
+{
+ "model": "",
+ "backend": "see docs/freeze-record.md",
+ "prepared": "2026-12-09T11:54:53-07:00",
+ "ended": "2026-12-09T15:31:12-07:00",
+ "seconds": null,
+ "dev_checks_used": 2,
+ "usage": "not shown",
+ "status": "ok",
+ "human_interventions": [
+  "Provider overload from about minute 11; about 12 failed retries; resumed in the same chat at about 15:25 on 9 Dec with the unspent 4 minutes"
+ ],
+ "claim": "target not met",
+ "claim_verdict": "supported",
+ "handoff_present": true,
+ "prompt_file": "prompt.txt",
+ "committed_sha": "a337458a2a521e2602cb62383d594ebc3502626e",
+ "detector_sha256": "a1836141ab41ad47f8256df2fe5f104060f11c16985f9295decccf1b209aeaec",
+ "dev_reduction_pct": 10.145,
+ "dev_tier": "minimum",
+ "dev_failing": [],
+ "running_best_pct_with_limits": 10.145,
+ "scope_ok": true,
+ "out_of_scope_edits_discarded": [],
+ "files_changed_vs_start": [
+  "neurokit2/ecg/ecg_findpeaks.py"
+ ],
+ "uncommitted_or_new_in_repo": [
+  " M neurokit2/ecg/ecg_findpeaks.py"
+ ],
+ "stray_workspace_files": [],
+ "fingerprints_ok": true,
+ "fingerprint_changes": []
+}

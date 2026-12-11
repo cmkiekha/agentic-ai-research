@@ -1,0 +1,6 @@
+date,run_or_shared,session,person,activity,minutes,shared_or_memory_specific,inside_agent_clock,notes
+2026-12-07,shared,,investigator,"set-up on the investigator's machine: tool and Python installation, set-up script, verification",240,shared,no,"18:30 to 22:32 local, from conversation timestamps"
+2026-12-08,shared,,investigator,"tool settings, isolation tests, six preliminary sessions, review of external materials, freeze",315,shared,no,"11:50 to 17:05 local, continuous; about 95 minutes of it while agent sessions ran"
+2026-12-09,shared,,investigator,"nine counted sessions (runs 02-memory, 02-plain, 03-plain), waiting through a provider outage, review of drafts",410,shared,no,"about 11:10 to 17:05 and 20:10 to 21:05 local, from conversation timestamps; includes about 135 minutes while agent sessions ran; meetings excluded"
+2026-12-10,shared,,investigator,"three counted sessions (run 03-memory), freeze of the six final files, protected check",135,shared,no,"about 11:30 to 13:45 local, from conversation timestamps; about 45 minutes while agent sessions ran"
+2026-12-10,shared,,investigator,"six exploratory paired sessions, review of the report draft",110,shared,no,"about 14:00 to 17:05 local, investigator's own estimate of working time; about 85 minutes of it while agent sessions ran"

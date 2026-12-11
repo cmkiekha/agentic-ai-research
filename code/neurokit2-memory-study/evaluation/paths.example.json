@@ -1,0 +1,8 @@
+{
+  "neurokit_repo": "~/study/NeuroKit",
+  "work_root": "~/study-workspaces",
+  "log_root": "~/study-protected/logs",
+  "devdata": "~/study-protected/bundles/development",
+  "python": "~/study/.venv/bin/python",
+  "runs": "~/study-protected/runs-archive"
+}
